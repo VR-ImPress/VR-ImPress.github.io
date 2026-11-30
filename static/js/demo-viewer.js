@@ -22,12 +22,13 @@ async function setUpDemos(panel) {
   const { createDemoScene } = await import('./demo-scene.js?v=contact-timing');
   const canvas = panel.querySelector('.demo-canvas');
   const viewer = createDemoScene(canvas);
+  const retarget = await import('./retarget-pane.js?v=two-panels');
+  const robot = panel.querySelector('.robot-stage') ? retarget.createTrajectory(panel, viewer) : null;
   const select = panel.querySelector('#demo-select');
   const play = panel.querySelector('#demo-play');
   const seek = panel.querySelector('#demo-time');
   const clock = panel.querySelector('#demo-clock');
   const reset = panel.querySelector('#demo-reset');
-  const keyMoment = panel.querySelector('#demo-key-time');
   const toggle = panel.querySelector('#demo-contact-toggle');
   const legend = panel.querySelector('#demo-contact-legend');
   const contactStatus = panel.querySelector('#demo-contact-status');
@@ -51,6 +52,7 @@ async function setUpDemos(panel) {
     seek.value = time;
     clock.textContent = `${time.toFixed(2)} / ${duration.toFixed(2)} s`;
     if (duration) noContact.hidden = viewer.setTime(time) !== false;
+    robot?.setTime(time);
   }
 
   function pause() {
@@ -61,7 +63,6 @@ async function setUpDemos(panel) {
 
   function setEnabled(ready) {
     play.disabled = seek.disabled = reset.disabled = !ready;
-    keyMoment.disabled = !ready || !Number.isFinite(current?.keyTime);
     toggle.disabled = !ready || !current?.contacts;
   }
 
@@ -97,6 +98,7 @@ async function setUpDemos(panel) {
       seekTo(0);
       viewer.reset(current);
       setEnabled(true);
+      void robot?.load(current);
       showStatus('');
     } catch (error) {
       if (request !== token) return;
@@ -137,10 +139,6 @@ async function setUpDemos(panel) {
     seekTo(Number(seek.value));
   });
   reset.addEventListener('click', () => viewer.reset(current));
-  keyMoment.addEventListener('click', () => {
-    pause();
-    seekTo(current.keyTime);
-  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
   });
@@ -196,6 +194,8 @@ async function setUpDemos(panel) {
     }
   }));
   if (!demos.size) showStatus('The demo catalog could not load. Reload the page to try again.');
+  const graspPanel = document.querySelector('.grasp-panel');
+  if (graspPanel) retarget.setUpGraspPanel(graspPanel, [...demos.values()], createDemoScene);
 }
 
 const panel = document.querySelector('[data-demo-catalog]');

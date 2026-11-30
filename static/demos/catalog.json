@@ -1,6 +1,22 @@
 {
   "demos": [
     {
+      "id": "plug-charger",
+      "title": "Plug in a charger",
+      "model": "plug-charger.glb?v=matched-retargeting",
+      "contacts": "plug-charger.contacts.gz?v=matched-retargeting",
+      "retargeted": {
+        "sharpa": "retargeted/plug-charger_sharpa.json?v=matched-retargeting",
+        "gripper": "retargeted/plug-charger_gripper.json?v=matched-retargeting"
+      },
+      "cameraTarget": "0.43m 0.96m 0.29m",
+      "cameraOrbit": "-55deg 60deg 1.0m",
+      "graspTime": 1.728,
+      "graspCameraTarget": "0.41m 0.93m 0.29m",
+      "graspCameraOrbit": "-55deg 50deg 0.5m",
+      "windowContact": "retargeted/plug-charger_window-contact.json?v=two-panels"
+    },
+    {
       "id": "mug-flip",
       "title": "Flip a mug upright",
       "model": "mug-flip.glb?v=contact-timing",

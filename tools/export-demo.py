@@ -289,7 +289,9 @@ def export_episode(dataset, episode, output):
 
         is_table = body["name"].lower() == "table"
         rgb = [0.24, 0.27, 0.32] if is_table else hand_colors.get(
-            body.get("side"), shape.get("appearance", {}).get("rgb", [0.5, 0.5, 0.5]))
+            body.get("side"), (shape.get("appearance") or {}).get("rgb") or (
+                # no recorded colour: the manipulated object takes the paper palette's object 1 (#FE4BA5)
+                [254 / 255, 75 / 255, 165 / 255] if body.get("unique_name", "").startswith("Object:") else [0.5, 0.5, 0.5]))
         material = {"baseColorFactor": [*rgb, 1], "metallicFactor": 0, "roughnessFactor": 0.82}
         primitive = mesh_primitive(glb, assets, shape, material, is_table)
         mesh = glb.add("meshes", {"primitives": [primitive]})

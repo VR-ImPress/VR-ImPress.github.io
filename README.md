@@ -91,17 +91,37 @@ The existing Hugging Face dataset repository gates raw recordings and the render
 
 The task browser reads `static/demos/tasks.json`. Its categories use the **Skill** column of the [dataset card’s Task classification table](https://huggingface.co/datasets/vrmanipulation/vr_dataset#task-classification). The `video` field accepts paths relative to the catalog or absolute HTTPS media URLs. Keep the `sourceRevision` and entries current when the release changes.
 
-## Grasp-proposal viewer
+## Retargeted robot beside the human demo
 
-The Retargeting stage's "From pressure to grasp" viewer (`static/js/proposals.js`, `static/css/proposals.css`; Three.js from the page import map) shows the
-human's pressure on the object, the eight grasps ImPress proposes from it, and each proposal's screening cost and
-coverage of the human's pressure. Colours follow *Paper Colour Palettes.pdf*: hand `#72A3FE`, object 1 `#FE4BA5`,
-hand–object contact ramp `#FEBAB4`→`#8A0013`; cost bars use the plot palette (selected `#332288`, others `#88CCEE`,
-coverage `#CC6677`).
+Catalog entries with a `retargeted` map (`{"sharpa": "...json", "gripper": "...json"}`) get retargeting in two
+separate panels (`static/js/retarget-pane.js`, styles in `static/css/proposals.css`), each with its own Sharpa hand /
+parallel gripper toggle and a human view beside the robot view:
 
-Data: `static/data/proposals/plug_charger_{sharpa,gripper}.json`, dumped from real runs of the frozen retargeting
-configuration (`yuemin/frozen`, `FR_SAMPLER=grasp FR_MPC_STATE=broadcast FR_SELF_COLLISION=on FR_MPC_H_S=3`, 32 envs,
-seed 0) on plug_charger demonstration 0 (`vr_teleop_dataset_2026-09-22` release, not `v2026-11-02`), by
-`scripts/dump_grasp_proposals.py`. The script wraps `mppi.run` without changing it, writes the proposals and the
-screening result, and with `DUMP_EXIT=1` stops after screening. GPU physics is not bit-deterministic: two runs gave
-the same proposals, but near-tied screening costs (5.86 vs 5.85) can swap which one is selected.
+- *Demonstration panel* (the demo menu): under the human replay, the delivered robot plan, replayed open loop by the run
+  (wrist pose and joints measured, object body pose from its logged COM pose). The human timeline drives both; each
+  robot frame carries its time on the recording's clock, and frames the retiming inserted are spread up to the next
+  recorded frame.
+- *Grasp proposals panel* (its own menu, entries with `retargeted` only), one frame: the human at `graspTime` with
+  translucent hands, the object shaded by the human's contact accumulated over the grasp window (`windowContact`,
+  `scripts/window_contact.py`: every recorded patch triangle in the window, area x depth, splatted within 3 mm,
+  display-scaled by the 99th percentile and a square root), beside the eight proposals on the object shaded by the
+  same window's load as the proposer samples it (160 regions, 20 mm blur), with each proposal's final screening cost
+  and pressure coverage. Both views are labelled as the window, not a single frame. `graspTime` is the recorded frame
+  with the most hand–object contact before the object has moved 5 mm (charger: 1.728 s). `graspCameraTarget` /
+  `graspCameraOrbit` set this panel's camera.
+
+Each robot pane loads the same GLB with the human hands hidden, so the table, props and object are the recorded scene,
+and renders through its human pane's camera: orbiting either pane moves both.
+
+Colours follow *Paper Colour Palettes.pdf*: robot `#72A3FE`, object 1 `#FE4BA5`, hand–object contact ramp
+`#FEBAB4`→`#8A0013`; cost bars use the plot palette (selected `#332288`, others `#88CCEE`, coverage `#CC6677`).
+`tools/export-demo.py` now gives an object without a recorded colour the palette's object 1 and other uncoloured
+bodies grey (it crashed on `rgb: null` before).
+
+**plug-charger** = `v2026-11-02` `datasets/single_hand/plug_charger_fixed`, episode 0 (right hand only, accepted).
+Both hands were retargeted by the frozen configuration used for the paper's results (`yuemin/frozen`,
+`FR_SAMPLER=grasp FR_MPC_STATE=broadcast FR_SELF_COLLISION=on FR_MPC_H_S=3 FR_QUALITY_GATE=0`, `--iters 1 --mode mpc
+--num-envs 32 --seed 0`), run through `scripts/dump_grasp_proposals.py` (wraps `mppi.run` unchanged and writes the
+proposals at the first screening). `scripts/merge_screening.py` attaches the final screening from the run log
+(retiming re-screens the same grasps) and `scripts/export_retargeted_replay.py` exports the delivered replay.
+GPU physics is not bit-deterministic, so near-tied screening costs can swap between runs.

@@ -6,14 +6,14 @@
      any scroll from a stage's end lands on the next stage's start.
    - stage bodies taller than the screen are "oversized" snap areas, so you scroll freely inside them.
    - everything above the research section is one oversized snap area (.snap-region), so the rest
-     of the page scrolls freely too; the footer snaps to the page bottom.
+     of the page scrolls freely too (no snap point inside it, so moving between its sections never jumps);
+     the footer snaps to the page bottom.
 
    Stage titles are sticky bars that are siblings in one container, so they stay on screen for the
    whole section: earlier and current titles stack at the top, later titles stack at the bottom. */
 
 html.snap-page { scroll-snap-type:y mandatory; }
 .snap-region { scroll-snap-align:start; }
-.snap-page #dataset-viewer { scroll-snap-align:start; }
 .snap-page .footer { scroll-snap-align:end; }
 
 .research-v { --hs:52px; --n:3; --gutter:1.5rem; --pad:max(var(--gutter),calc((100% - 960px) / 2)); position:relative; background:white; border-top:1px solid #dfe3ea; }

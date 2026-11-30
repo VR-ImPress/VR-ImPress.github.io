@@ -58,6 +58,10 @@ export function createDemoScene(canvas) {
   let patches;
 
   return {
+    scene,
+    camera,
+    orbit,
+    render,
     load: (url) => loader.loadAsync(url),
     dispose: disposeModel,
     clear() {

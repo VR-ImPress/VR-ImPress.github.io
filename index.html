@@ -18,17 +18,16 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/impress.css?v=aligned-sections">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=single-stage-heading">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=no-dataset-snap">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=scrolling-tabs">
-  <link rel="stylesheet" href="static/css/proposals.css?v=grasp-proposals">
+  <link rel="stylesheet" href="static/css/proposals.css?v=two-panels">
   <script defer src="static/js/impress.js?v=visible-video-playback"></script>
   <script defer src="static/js/research-vertical.js?v=single-stage-heading"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
-  <script defer src="static/js/demo-viewer.js?v=contact-timing"></script>
+  <script defer src="static/js/demo-viewer.js?v=two-panels"></script>
   <script defer src="static/js/dataset-tasks.js?v=scrolling-tabs"></script>
-  <script type="module" src="static/js/proposals.js?v=grasp-proposals"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -105,27 +104,74 @@
         <label for="demo-select">Demonstration</label>
         <select id="demo-select" class="demo-select" disabled></select>
       </div>
-      <div class="demo-stage">
-        <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"
-          aria-describedby="demo-help"></canvas>
-        <p class="demo-status" role="status" id="demo-status">Loading the 3D viewer…</p>
-      </div>
-      <div class="demo-controls">
-        <button class="button" type="button" id="demo-play" disabled>Play</button>
-        <input id="demo-time" type="range" min="0" max="0" value="0" step="0.01"
-          aria-label="Playback position" disabled>
-        <span id="demo-clock">0.00 / 0.00 s</span>
-        <button class="button" type="button" id="demo-key-time" disabled>Key moment</button>
-        <button class="button" type="button" id="demo-reset" disabled>Reset view</button>
-      </div>
-      <div class="demo-contact">
-        <label><input type="checkbox" id="demo-contact-toggle" disabled> Contact patches</label>
-        <span id="demo-contact-legend" title="Patches are visible through the hand and object surfaces." hidden><span class="contact-ramp" aria-hidden="true"></span> 0–0.25+ mm penetration</span>
-        <span id="demo-contact-status" role="status"></span>
-        <span id="demo-no-contact" hidden>No recorded hand–object contact</span>
-      </div>
+      <section class="rt-block rt-trajectory" aria-labelledby="rt-trajectory-title">
+        <div class="rt-head">
+          <h3 id="rt-trajectory-title">Full retargeting trajectory</h3>
+          <div class="pv-segment" role="group" aria-label="Robot end effector for the trajectory" hidden>
+            <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
+            <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
+          </div>
+        </div>
+        <div class="demo-pair">
+          <div class="demo-stage">
+            <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"
+              aria-describedby="demo-help"></canvas>
+            <span class="pane-label" aria-hidden="true">Human demonstration</span>
+            <p class="demo-status" role="status" id="demo-status">Loading the 3D viewer…</p>
+          </div>
+          <div class="demo-stage robot-stage" hidden>
+            <canvas class="robot-canvas" tabindex="0" aria-label="Retargeted robot replay of the same demonstration"
+              aria-describedby="demo-help"></canvas>
+            <span class="pane-label robot-label" aria-hidden="true">Retargeted</span>
+            <p class="demo-status robot-status" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <button class="button" type="button" id="demo-play" disabled>Play</button>
+          <input id="demo-time" type="range" min="0" max="0" value="0" step="0.01"
+            aria-label="Playback position" disabled>
+          <span id="demo-clock">0.00 / 0.00 s</span>
+          <button class="button" type="button" id="demo-reset" disabled>Reset view</button>
+        </div>
+        <div class="demo-contact">
+          <label><input type="checkbox" id="demo-contact-toggle" disabled> Contact patches</label>
+          <span id="demo-contact-legend" title="Patches are visible through the hand and object surfaces." hidden><span class="contact-ramp" aria-hidden="true"></span> 0–0.25+ mm penetration</span>
+          <span id="demo-contact-status" role="status"></span>
+          <span id="demo-no-contact" hidden>No recorded hand–object contact</span>
+        </div>
+      </section>
       <p class="demo-help" id="demo-help">Drag to orbit. Scroll or pinch to zoom. Use the timeline to scrub.</p>
       <noscript><p class="demo-help">Enable JavaScript to replay the 3D demos.</p></noscript>
+    </div>
+    <div class="demo-panel grasp-panel" data-grasp-catalog="static/demos/catalog.json?v=two-panels" hidden>
+      <div class="demo-toolbar">
+        <label for="grasp-select">Grasp proposals</label>
+        <select id="grasp-select" class="demo-select grasp-select" disabled></select>
+        <div class="pv-segment" role="group" aria-label="Robot end effector for the grasp proposals">
+          <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
+          <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
+        </div>
+        <label class="pv-check"><input type="checkbox" class="pv-all"> Show all proposals</label>
+        <button class="button rt-reset" type="button">Reset view</button>
+      </div>
+      <div class="demo-pair">
+        <div class="demo-stage">
+          <canvas class="grasp-human-canvas" tabindex="0" aria-label="The human demonstration at the grasp, its contact over the grasp window shaded on the object"></canvas>
+          <span class="pane-label grasp-human-label" aria-hidden="true">Human</span>
+        </div>
+        <div class="demo-stage">
+          <canvas class="robot-canvas" tabindex="0" aria-label="Grasp proposals on the object, shaded by the human's pressure over the grasp window"></canvas>
+          <span class="pane-label robot-label" aria-hidden="true">Grasp proposals</span>
+          <p class="demo-status robot-status" role="status" hidden></p>
+        </div>
+      </div>
+      <p class="grasp-window-note"></p>
+      <p class="pv-detail" aria-live="polite"></p>
+      <div class="pv-table">
+        <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
+        <div class="pv-proposals"></div>
+      </div>
+      <p class="demo-help">One frame. Drag either view to orbit both; scroll or pinch to zoom.</p>
     </div>
   </div>
 </section>
@@ -180,30 +226,6 @@
             <a href="static/images/retargeting.png"><img src="static/images/retargeting.png" width="2000" height="1988" alt="Human, Robotiq, Allegro, and Sharpa executions of grasping, reorienting, aligning, and inserting an object."></a>
             <figcaption>Transfer demonstrations using contact pressure and object motion.</figcaption>
           </figure>
-          <section class="research-card proposal-viewer" data-task="plug_charger" data-default="sharpa" aria-labelledby="pv-title">
-            <h3 id="pv-title">From pressure to grasp</h3>
-            <p class="pv-intro">The charger is shaded where the human pressed it. ImPress draws grasp anchors from that pressure, fits each robot's own contacts there, and keeps eight scored proposals. Each proposal then plays the whole task in simulation, and the one with the lowest cost becomes the grasp that MPPI refines.</p>
-            <ol class="pv-steps" aria-label="Grasp proposal stages"><li>Human pressure</li><li>Scored candidates</li><li>8 proposals</li><li>Screened in simulation</li></ol>
-            <div class="pv-toolbar">
-              <div class="pv-segment" role="group" aria-label="Robot end effector">
-                <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
-                <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
-              </div>
-              <label class="pv-check"><input type="checkbox" class="pv-robot" checked> Show robot</label>
-              <label class="pv-check"><input type="checkbox" class="pv-all"> Show all proposals</label>
-              <button type="button" class="pv-reset">Reset view</button>
-            </div>
-            <div class="pv-canvas">
-              <div class="pv-legend" aria-hidden="true"><span><i class="sw hand"></i>Robot</span><span><i class="sw obj"></i>Charger</span><span><i class="sw ramp"></i>Human pressure</span><span><i class="sw target"></i>Contact target</span></div>
-              <p class="pv-status" aria-live="polite"></p>
-            </div>
-            <p class="pv-detail" aria-live="polite"></p>
-            <div class="pv-table">
-              <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
-              <div class="pv-proposals"></div>
-            </div>
-            <p class="pv-note">Plug charger, demonstration 0, at the human's first touch. Drag to orbit, scroll to zoom. A proposal can cover the pressure and still fail: without an opposed grip the charger slips, so screening ranks it last. Proposals and costs come from one run of the retargeting configuration used for the paper's results.</p>
-          </section>
           <figure class="research-card">
             <h3>Evaluation tasks</h3>
             <a href="static/images/retargeting-tasks.png"><img src="static/images/retargeting-tasks.png" width="1500" height="331" alt="Representative tasks used to evaluate retargeting."></a>

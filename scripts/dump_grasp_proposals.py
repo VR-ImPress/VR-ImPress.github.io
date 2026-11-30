@@ -94,7 +94,7 @@ def dump(self):
                 "terms": {k: float(c[k]) for k in ("margin", "support", "align_deg", "human", "cover", "rot_from_kin_deg",
                                                   "pos_from_kin_mm") if k in c},
                 "seed": c.get("seed"), "violations": list(c.get("violations", [])), "n_pads": len(c["pads"]),
-                "targets": r(c["targets"]), "body_pose": {str(bd): r(T.mul(c["pose"], bq[bd])) for bd in bodies}}
+                "targets": r(c.get("targets", [])), "body_pose": {str(bd): r(T.mul(c["pose"], bq[bd])) for bd in bodies}}
 
     # which of all candidates were proposed (same dict objects)
     ids = {id(c): i for i, c in enumerate(allc)}
