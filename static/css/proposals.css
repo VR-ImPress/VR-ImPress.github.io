@@ -1,0 +1,40 @@
+/* Grasp-proposal viewer (static/js/proposals.js). Scene colours: hand #72A3FE, object 1 #FE4BA5, hand-object
+   contact ramp #FEBAB4-#8A0013. Plot colours for the cost bars: ours #332288, others cyan #88CCEE, coverage rose #CC6677. */
+.research-v .proposal-viewer { align-items:stretch; }
+.pv-intro { color:var(--text-secondary); line-height:1.6; max-width:70ch; margin:0 0 1.2rem; }
+.research-v .pv-steps,.pv-steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin:0 0 1.4rem; padding:0; counter-reset:pv; }
+.pv-steps li { counter-increment:pv; position:relative; text-align:center; font-size:.875rem; font-weight:600; color:#283c5b; background:#f6f7fb; border-top:3px solid #72A3FE; padding:.65rem .4rem; }
+.pv-steps li::before { content:counter(pv); display:block; font-size:.75rem; font-weight:500; color:var(--text-secondary); }
+.pv-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-bottom:.8rem; }
+.pv-segment { display:inline-flex; border:1px solid #c8d9f7; border-radius:8px; overflow:hidden; }
+.pv-segment button { font:inherit; font-size:.9rem; border:0; background:white; color:#283c5b; padding:.5rem .95rem; cursor:pointer; min-height:40px; }
+.pv-segment button+button { border-left:1px solid #c8d9f7; }
+.pv-segment button[aria-pressed=true] { background:#edf3ff; font-weight:600; box-shadow:inset 0 -3px 0 #72A3FE; }
+.pv-check { display:inline-flex; align-items:center; gap:.45rem; font-size:.9rem; color:var(--text-secondary); cursor:pointer; min-height:40px; }
+.pv-reset { font:inherit; font-size:.9rem; margin-left:auto; border:1px solid #d4e2ff; background:white; color:#283c5b; padding:.45rem .9rem; border-radius:6px; cursor:pointer; min-height:40px; }
+.pv-canvas { position:relative; aspect-ratio:4/3; border:1px solid #e1e5ee; border-radius:12px; background:linear-gradient(#fbfcfe,#f1f3f8); overflow:hidden; touch-action:none; }
+.pv-canvas canvas { display:block; width:100%; height:100%; cursor:grab; }
+.pv-canvas canvas:active { cursor:grabbing; }
+.pv-legend { position:absolute; left:.5rem; top:.5rem; background:rgba(255,255,255,.82); border-radius:6px; padding:.25rem .5rem; display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.8rem; color:#535465; pointer-events:none; }
+.pv-legend span { display:inline-flex; align-items:center; gap:.35rem; }
+.sw { display:inline-block; width:12px; height:12px; border-radius:3px; }
+.sw.hand { background:#72A3FE; } .sw.obj { background:#FE4BA5; } .sw.target { background:#8A0013; border-radius:50%; width:9px; height:9px; }
+.sw.ramp { width:34px; background:linear-gradient(90deg,#FEBAB4,#FF726B,#CC272E,#8A0013); }
+.pv-status { position:absolute; inset:auto 0 45% 0; text-align:center; color:var(--text-secondary); font-size:.9rem; pointer-events:none; }
+.pv-detail { font-size:.92rem; color:#283c5b; font-weight:600; margin:.8rem 0 .6rem; min-height:1.4em; }
+.pv-head,.pv-proposal { display:grid; grid-template-columns:76px 1fr 44px 120px 40px; gap:.6rem; align-items:center; }
+.pv-head { font-size:.78rem; color:var(--text-secondary); padding:0 .6rem .3rem; }
+.pv-head span:nth-child(2) { grid-column:2 / span 2; } .pv-head span:nth-child(3) { grid-column:4 / span 2; }
+.pv-proposals { display:flex; flex-direction:column; gap:2px; }
+.pv-proposal { font:inherit; font-size:.85rem; text-align:left; border:1px solid transparent; background:#f6f7fb; color:#242334; padding:.45rem .6rem; border-radius:6px; cursor:pointer; min-height:36px; }
+.pv-proposal:hover { border-color:#c8d9f7; }
+.pv-proposal[aria-pressed=true] { border-color:#72A3FE; background:#edf3ff; }
+.pv-rank { font-weight:600; color:#535465; } .pv-proposal.is-chosen .pv-rank { color:#332288; }
+.pv-num { font-variant-numeric:tabular-nums; text-align:right; color:#535465; }
+.pv-bar,.pv-cover { height:12px; background:#e7e9f0; border-radius:3px; overflow:hidden; }
+.pv-bar i,.pv-cover i { display:block; height:100%; width:var(--value); }
+.pv-bar i { background:#88CCEE; } .pv-proposal.is-chosen .pv-bar i { background:#332288; }
+.pv-cover i { background:#CC6677; }
+.pv-note { font-size:.82rem; color:var(--text-secondary); margin-top:.9rem; line-height:1.6; }
+@media(max-width:900px) { .pv-steps { grid-template-columns:repeat(2,1fr); } .pv-reset { margin-left:0; } }
+@media(max-width:600px) { .pv-head,.pv-proposal { grid-template-columns:62px 1fr 38px 1fr 36px; gap:.4rem; } .pv-legend { font-size:.72rem; } .pv-canvas { aspect-ratio:1/1; } }

@@ -90,3 +90,18 @@ The dataset section plays the supplied renders in a single video player. The 960
 The existing Hugging Face dataset repository gates raw recordings and the render archive. For anonymous playback from GitHub Pages, place approved preview GLBs, contact sidecars, and the catalog in a separate public, ungated Hugging Face repository. Use its `resolve/main/` URLs. The site has no server-side credential store, so keep access tokens out of the catalog and browser code.
 
 The task browser reads `static/demos/tasks.json`. Its categories use the **Skill** column of the [dataset card’s Task classification table](https://huggingface.co/datasets/vrmanipulation/vr_dataset#task-classification). The `video` field accepts paths relative to the catalog or absolute HTTPS media URLs. Keep the `sourceRevision` and entries current when the release changes.
+
+## Grasp-proposal viewer
+
+The Retargeting stage's "From pressure to grasp" viewer (`static/js/proposals.js`, `static/css/proposals.css`; Three.js from the page import map) shows the
+human's pressure on the object, the eight grasps ImPress proposes from it, and each proposal's screening cost and
+coverage of the human's pressure. Colours follow *Paper Colour Palettes.pdf*: hand `#72A3FE`, object 1 `#FE4BA5`,
+hand–object contact ramp `#FEBAB4`→`#8A0013`; cost bars use the plot palette (selected `#332288`, others `#88CCEE`,
+coverage `#CC6677`).
+
+Data: `static/data/proposals/plug_charger_{sharpa,gripper}.json`, dumped from real runs of the frozen retargeting
+configuration (`yuemin/frozen`, `FR_SAMPLER=grasp FR_MPC_STATE=broadcast FR_SELF_COLLISION=on FR_MPC_H_S=3`, 32 envs,
+seed 0) on plug_charger demonstration 0 (`vr_teleop_dataset_2026-09-22` release, not `v2026-11-02`), by
+`scripts/dump_grasp_proposals.py`. The script wraps `mppi.run` without changing it, writes the proposals and the
+screening result, and with `DUMP_EXIT=1` stops after screening. GPU physics is not bit-deterministic: two runs gave
+the same proposals, but near-tied screening costs (5.86 vs 5.85) can swap which one is selected.

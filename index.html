@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="static/css/impress.css?v=aligned-sections">
   <link rel="stylesheet" href="static/css/research-vertical.css?v=single-stage-heading">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=scrolling-tabs">
+  <link rel="stylesheet" href="static/css/proposals.css?v=grasp-proposals">
   <script defer src="static/js/impress.js?v=visible-video-playback"></script>
   <script defer src="static/js/research-vertical.js?v=single-stage-heading"></script>
   <script type="importmap">
@@ -27,6 +28,7 @@
   </script>
   <script defer src="static/js/demo-viewer.js?v=contact-timing"></script>
   <script defer src="static/js/dataset-tasks.js?v=scrolling-tabs"></script>
+  <script type="module" src="static/js/proposals.js?v=grasp-proposals"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -178,6 +180,30 @@
             <a href="static/images/retargeting.png"><img src="static/images/retargeting.png" width="2000" height="1988" alt="Human, Robotiq, Allegro, and Sharpa executions of grasping, reorienting, aligning, and inserting an object."></a>
             <figcaption>Transfer demonstrations using contact pressure and object motion.</figcaption>
           </figure>
+          <section class="research-card proposal-viewer" data-task="plug_charger" data-default="sharpa" aria-labelledby="pv-title">
+            <h3 id="pv-title">From pressure to grasp</h3>
+            <p class="pv-intro">The charger is shaded where the human pressed it. ImPress draws grasp anchors from that pressure, fits each robot's own contacts there, and keeps eight scored proposals. Each proposal then plays the whole task in simulation, and the one with the lowest cost becomes the grasp that MPPI refines.</p>
+            <ol class="pv-steps" aria-label="Grasp proposal stages"><li>Human pressure</li><li>Scored candidates</li><li>8 proposals</li><li>Screened in simulation</li></ol>
+            <div class="pv-toolbar">
+              <div class="pv-segment" role="group" aria-label="Robot end effector">
+                <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
+                <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
+              </div>
+              <label class="pv-check"><input type="checkbox" class="pv-robot" checked> Show robot</label>
+              <label class="pv-check"><input type="checkbox" class="pv-all"> Show all proposals</label>
+              <button type="button" class="pv-reset">Reset view</button>
+            </div>
+            <div class="pv-canvas">
+              <div class="pv-legend" aria-hidden="true"><span><i class="sw hand"></i>Robot</span><span><i class="sw obj"></i>Charger</span><span><i class="sw ramp"></i>Human pressure</span><span><i class="sw target"></i>Contact target</span></div>
+              <p class="pv-status" aria-live="polite"></p>
+            </div>
+            <p class="pv-detail" aria-live="polite"></p>
+            <div class="pv-table">
+              <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
+              <div class="pv-proposals"></div>
+            </div>
+            <p class="pv-note">Plug charger, demonstration 0, at the human's first touch. Drag to orbit, scroll to zoom. A proposal can cover the pressure and still fail: without an opposed grip the charger slips, so screening ranks it last. Proposals and costs come from one run of the retargeting configuration used for the paper's results.</p>
+          </section>
           <figure class="research-card">
             <h3>Evaluation tasks</h3>
             <a href="static/images/retargeting-tasks.png"><img src="static/images/retargeting-tasks.png" width="1500" height="331" alt="Representative tasks used to evaluate retargeting."></a>
