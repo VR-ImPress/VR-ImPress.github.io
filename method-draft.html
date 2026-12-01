@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ImPress · Method walkthrough</title>
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/method-draft.css">
+  <script defer src="static/js/method-draft.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <nav class="wrap" aria-label="Page navigation">
+      <div class="nav-links"><a href="#retargeting">Retargeting</a><a href="#policy">Policy learning</a></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="wrap intro-layout">
+        <div>
+          <p class="section-label">Method walkthrough · Draft</p>
+          <h1 id="page-title">From human contact<br class="wide-break"> to robot control</h1>
+          <p>Human pressure guides where a robot grasps. The robot’s own successful contacts then guide how it learns.</p>
+        </div>
+        <figure class="human-clip">
+          <video controls playsinline preload="none" aria-labelledby="human-caption"
+            src="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_human_gray.mp4"
+            poster="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_human_gray.jpg"></video>
+          <figcaption id="human-caption"><strong>Human demonstration</strong><span>Precision Peg Insertion</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="walkthrough wrap" id="retargeting" aria-labelledby="retarget-title">
+      <header class="section-heading">
+        <p class="section-label">Retargeting · Precision Peg Insertion</p>
+        <h2 id="retarget-title">Where should the robot grasp?</h2>
+        <p>The robot needs a stable grasp while keeping the mating surfaces clear for insertion.</p>
+      </header>
+
+      <div class="story">
+        <ol class="method-steps">
+          <li>
+            <h3>Read the human contact</h3>
+            <p>Hand–object pressure highlights where the human loaded the peg. Object–object contact and motion describe how the peg fits into the socket.</p>
+          </li>
+          <li>
+            <h3>Propose robot grasps</h3>
+            <p>Sample contact locations near loaded regions. Map them to each robot’s wrist and fingers, and reject grasps that collide or violate joint limits.</p>
+          </li>
+          <li>
+            <h3>Simulate, score, replan</h3>
+            <p>Test candidate motions in simulation and score the resulting object poses and contacts. Execute the first 0.25 s of the updated plan, then replan.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="comparison" aria-labelledby="comparison-title">
+        <div class="comparison-head">
+          <h3 id="comparison-title">Compare the rollouts</h3>
+          <label class="robot-select">Robot
+            <select id="peg-robot">
+              <option value="2F140">Robotiq 2F-140</option>
+              <option value="allegro">Allegro</option>
+              <option value="sharpa">Sharpa</option>
+            </select>
+          </label>
+        </div>
+        <div class="comparison-grid">
+          <figure>
+            <video id="peg-impress" controls playsinline preload="none" aria-labelledby="impress-caption"
+              src="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_2F140_gray.mp4"
+              poster="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_2F140_gray.jpg"></video>
+            <figcaption id="impress-caption"><strong>ImPress</strong><span>Pressure-guided simulation and replanning</span></figcaption>
+          </figure>
+          <figure>
+            <video id="peg-baseline" controls playsinline preload="none" aria-labelledby="baseline-caption"
+              src="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_kin_2F140_gray.mp4"
+              poster="static/videos/retargeting/Precision_Peg_Insertion_demo95/Precision_Peg_Insertion_demo95_kin_2F140_gray.jpg"></video>
+            <figcaption id="baseline-caption"><strong>Kinematic baseline</strong><span>Open-loop replay of mapped human motion</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section" id="policy" aria-labelledby="policy-title">
+      <div class="wrap walkthrough">
+        <header class="section-heading">
+          <p class="section-label">Policy learning · Mixer Opening</p>
+          <h2 id="policy-title">What does the robot learn from a rollout?</h2>
+          <p>Successful retargeted rollouts supply motion for imitation and contact information for the training reward.</p>
+        </header>
+
+        <div class="policy-layout">
+          <figure class="mixer-clip">
+            <video controls playsinline preload="none" aria-labelledby="mixer-caption"
+              src="static/videos/retargeting/Mixer_Opening_demo99/Mixer_Opening_demo99_sharpa_gray.mp4"
+              poster="static/videos/retargeting/Mixer_Opening_demo99/Mixer_Opening_demo99_sharpa_gray.jpg"></video>
+            <figcaption id="mixer-caption"><strong>Retargeted mixer rollout</strong><span>Sharpa · Example of the source data</span></figcaption>
+          </figure>
+          <div class="pipeline" aria-label="Two uses of the retargeted rollout">
+            <div class="branches">
+              <div class="branch motion">
+                <p class="section-label">Recorded motion</p>
+                <h3>Initialize the policy</h3>
+                <p>Behavior cloning trains a diffusion policy to predict wrist and finger targets from robot and object states.</p>
+              </div>
+              <div class="branch contact">
+                <p class="section-label">Robot contact regions and forces</p>
+                <h3>Build the contact reward</h3>
+                <p>Aggregate the robot’s contact forces over object surfaces. Reward loading the regions that mattered in successful executions.</p>
+              </div>
+            </div>
+            <div class="fine-tune">
+              <h3>Fine-tune with reinforcement learning</h3>
+              <p>Combine task progress and the contact reward in simulation. At test time, the policy acts from robot and object states alone.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="results" aria-labelledby="results-title">
+          <div>
+            <h3 id="results-title">Does it generalize?</h3>
+            <p>Mean success for Sharpa on Mixer Opening with unseen object configurations and perturbed physics.</p>
+          </div>
+          <ul class="results-chart">
+            <li><span>Behavior cloning</span><div class="track" aria-hidden="true"><i style="--value:13.3%"></i></div><strong>13.3%</strong></li>
+            <li><span>Motion-guided RL</span><div class="track" aria-hidden="true"><i style="--value:64.6%"></i></div><strong>64.6%</strong></li>
+            <li><span>Contact-guided RL</span><div class="track" aria-hidden="true"><i style="--value:70.4%"></i></div><strong>70.4%</strong></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

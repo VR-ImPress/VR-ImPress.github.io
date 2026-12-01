@@ -1,20 +1,5 @@
-/* Prototype B: research stages laid out vertically, scrolled natively.
-
-   Scrolling is entirely the browser's. Stage boundaries come from CSS scroll snapping:
-   - each stage body snaps at its start and (via .v-end) at its end, both with scroll-snap-stop:always,
-     so one gesture cannot skip past either point. A flick from mid-stage stops at that stage's end;
-     any scroll from a stage's end lands on the next stage's start.
-   - stage bodies taller than the screen are "oversized" snap areas, so you scroll freely inside them.
-   - everything above the research section is one oversized snap area (.snap-region), so the rest
-     of the page scrolls freely too (no snap point inside it, so moving between its sections never jumps);
-     the footer snaps to the page bottom.
-
-   Stage titles are sticky bars that are siblings in one container, so they stay on screen for the
-   whole section: earlier and current titles stack at the top, later titles stack at the bottom. */
-
-html.snap-page { scroll-snap-type:y mandatory; }
-.snap-region { scroll-snap-align:start; }
-.snap-page .footer { scroll-snap-align:end; }
+/* Research stages scroll naturally, with sticky title bars and click navigation. */
+html.snap-page { scroll-snap-type:none; }
 
 .research-v { --hs:52px; --n:3; --gutter:1.5rem; --pad:max(var(--gutter),calc((100% - 960px) / 2)); position:relative; background:white; border-top:1px solid #dfe3ea; }
 
@@ -30,9 +15,9 @@ html.snap-page { scroll-snap-type:y mandatory; }
 .v-bar-progress { position:absolute; left:0; right:0; bottom:-1px; height:2px; background:#72A3FE; transform-origin:left; transform:scaleX(var(--p,0)); opacity:0; transition:opacity .3s; }
 .v-bar.is-active .v-bar-progress { opacity:1; }
 
-/* Stage bodies and their snap points. */
-.v-body { padding:clamp(1.5rem,4vh,2.5rem) var(--pad) 0; scroll-snap-align:start; scroll-snap-stop:always; scroll-margin-top:calc((var(--i) + 1) * var(--hs)); }
-.v-end { display:block; height:0; scroll-snap-align:end; scroll-snap-stop:always; scroll-margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--hs)); }
+/* Stage spacing and offsets for explicit title-bar navigation. */
+.v-body { padding:clamp(1.5rem,4vh,2.5rem) var(--pad) 0; scroll-margin-top:calc((var(--i) + 1) * var(--hs)); }
+.v-end { display:block; height:0; scroll-margin-bottom:calc((var(--n) - 1 - var(--i)) * var(--hs)); }
 
 /* Figures and result panels share the column width and keep their natural height. */
 .v-cards { display:flex; flex-direction:column; gap:clamp(2.5rem,7vh,4.5rem); margin-bottom:clamp(2.5rem,7vh,4.5rem); }

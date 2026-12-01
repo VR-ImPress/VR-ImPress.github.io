@@ -90,6 +90,7 @@ function robotView(canvas, human) {
     pending = true;
     requestAnimationFrame(() => { pending = false; renderer.render(scene, human.camera); });
   }
+  orbit.addEventListener('start', human.stopOrbit);
   orbit.addEventListener('change', () => { human.render(); render(); });
   human.orbit.addEventListener('change', render);
   new ResizeObserver(() => {
@@ -184,9 +185,7 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
   const humanLabel = gp.querySelector('.grasp-human-label');
   const label = gp.querySelector('.robot-label');
   const status = gp.querySelector('.robot-status');
-  const note = gp.querySelector('.grasp-window-note');
   const list = gp.querySelector('.pv-proposals');
-  const detail = gp.querySelector('.pv-detail');
   const showAll = gp.querySelector('.pv-all');
   const human = createDemoScene(gp.querySelector('.grasp-human-canvas'));
   const view = robotView(gp.querySelector('.robot-canvas'), human);
@@ -229,9 +228,7 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
       human.scene.add(humanContact);
       const span = `${win.t0.toFixed(2)}–${win.t1.toFixed(2)} s`;
       humanLabel.textContent = `Human · contact over ${span} · hand at ${d.graspTime.toFixed(2)} s`;
-      note.textContent = `Both views shade the object by the human's contact over the whole grasp window, ${span}, `
-        + `not a single frame. Left: the recorded contact patches added up (area × depth). Right: the same window's `
-        + `load as ImPress samples grasps from it (160 surface regions, 20 mm blur).`;
+
     }
     human.reset(cam(d));
     const obj = await view.loadScene(d.model);
@@ -294,10 +291,6 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
     const p = data.ranked[sel];
     p.targets.forEach((t) => { const s = new THREE.Mesh(targetGeo, targetMat); s.position.set(t[0], t[1], t[2]); group.add(s); });
     [...list.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
-    const parts = [p.chosen ? 'Selected grasp' : 'Proposal #' + (sel + 1), `screening cost ${p.screen_J.toFixed(2)}`];
-    if (p.human_cover != null) parts.push(`${Math.round(100 * p.human_cover)}% of the human's pressure under its contacts`);
-    if (p.opposed != null) parts.push(p.opposed > 0 ? `opposed grip in ${Math.round(100 * p.opposed)}% of rollouts` : 'no opposed grip in any rollout');
-    detail.textContent = parts.join(' · ');
     view.render();
   }
 

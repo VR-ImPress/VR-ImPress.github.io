@@ -24,6 +24,41 @@
   };
   let activeTask;
 
+  function revealButton(row, button) {
+    const bounds = row.getBoundingClientRect();
+    const item = button.getBoundingClientRect();
+    if (item.left < bounds.left + 8) row.scrollLeft += item.left - bounds.left - 8;
+    else if (item.right > bounds.right - 8) row.scrollLeft += item.right - bounds.right + 8;
+  }
+
+  function addScrollControls(row, label) {
+    const strip = document.createElement('div');
+    strip.className = 'task-strip';
+    const previous = document.createElement('button');
+    const next = document.createElement('button');
+    for (const [button, direction] of [[previous, -1], [next, 1]]) {
+      button.type = 'button';
+      button.className = 'task-scroll';
+      button.setAttribute('aria-label', `Scroll ${label} ${direction < 0 ? 'left' : 'right'}`);
+      button.addEventListener('click', () => {
+        row.scrollBy({ left: direction * row.clientWidth * 0.75 });
+      });
+    }
+    row.before(strip);
+    strip.append(previous, row, next);
+    function update() {
+      previous.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    }
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    new MutationObserver(update).observe(row, { childList: true });
+    update();
+  }
+
+  addScrollControls(tabs, 'categories');
+  addScrollControls(results, 'tasks');
+
   replay.addEventListener('click', () => {
     if (!activeTask?.demo || !demoPanel) return;
     demoPanel.dataset.selectedDemo = activeTask.demo;
@@ -38,6 +73,7 @@
       replay.hidden = !task.demo || !demoPanel;
       for (const button of results.querySelectorAll('button')) {
         button.setAttribute('aria-pressed', String(button.dataset.task === task.id));
+        if (button.dataset.task === task.id) revealButton(results, button);
       }
     }
     if (play) video.play().catch(() => {});
@@ -81,10 +117,12 @@
         tab.button.setAttribute('aria-selected', String(i === index));
         tab.button.tabIndex = i === index ? 0 : -1;
       });
+      revealButton(tabs, button);
       categoryPanel.setAttribute('aria-labelledby', button.id);
+      results.setAttribute('aria-label', `${button.textContent} tasks`);
       results.replaceChildren(...visible.map(taskRow));
       if (!visible.includes(activeTask)) selectVideo(visible[0], false);
-      results.scrollTop = 0;
+      results.scrollLeft = 0;
     }
 
     tabs.addEventListener('keydown', (event) => {

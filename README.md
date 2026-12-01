@@ -35,7 +35,7 @@ Adapted from [Academic Project Page Template](https://github.com/eliahuhorwitz/A
 
 - The hero uses `static/videos/dataset-mosaic.mp4`, an 8×8 tiled loop that shows all 71 supplied renders over 12 seconds. Automatic playback respects reduced motion and pauses when the video scrolls offscreen.
 - The overview and dataset preview videos start muted when visible and respect reduced-motion preferences. The overview uses `static/videos/impress-supplementary.mp4`.
-- The homepage stacks the research cards vertically and uses sticky stage titles with native scroll snapping. Add cards inside the corresponding `.v-cards` in `index.html`. The layout and stage navigation use `static/css/research-vertical.css` and `static/js/research-vertical.js`.
+- The homepage stacks the research cards vertically and uses sticky stage titles with continuous native scrolling. Add cards inside the corresponding `.v-cards` in `index.html`. The layout and stage navigation use `static/css/research-vertical.css` and `static/js/research-vertical.js`.
 - Layout prototypes for comparison (temporary):
   - `research-vertical.html`: the standalone prototype for the homepage's research layout.
   - `research-carousel.html`: the earlier three-panel carousel with edge previews, from commit 42483a6 (`static/css/impress-carousel.css`, `static/js/impress-carousel.js`).
@@ -46,8 +46,8 @@ Adapted from [Academic Project Page Template](https://github.com/eliahuhorwitz/A
 The main accent is `#72A3FE` from the supplied *Paper Colour Palettes.pdf*, with cyan `#88CCEE`, teal `#44AA99`, and rose `#CC6677` as secondary colors. Existing research figures and official institution logo colors are preserved.
 
 Logos are stored locally from official sources:
-- CMU: user-supplied square university logo (`cmu-square.png`).
-- Illinois: https://cdn.brand.illinois.edu/logos/block-i.svg
+- CMU: user-supplied Robotics Institute and Carnegie Mellon wordmark (`cmu-ri.png`).
+- Illinois: user-supplied full-color primary wordmark, rendered from PDF as `illinois-wordmark.png`.
 - Berkeley: https://brand.berkeley.edu/visual-identity/logos/
 - Bosch: the header SVG at https://www.bosch.com/
 
@@ -55,7 +55,7 @@ The retargeting image is rendered from `retargeting_output_one_demo_v2.pdf` in t
 
 ## Interactive demos
 
-The three featured GLBs in `static/demos/` replay the recorded Newton body poses and deform the visual hand surfaces from `meta/rig/*/skin.npz`. Motion is sampled at about 60 Hz and includes the final recorded pose. The raw `demos/` folder is ignored by Git.
+The featured GLBs in `static/demos/` replay the recorded Newton body poses and deform the visual hand surfaces from `meta/rig/*/skin.npz`. Motion is sampled at about 60 Hz and includes the final recorded pose. The raw `demos/` folder is ignored by Git. Visible 3D views start with a slow camera orbit, which stops on camera interaction. Reduced-motion preferences disable it.
 
 The exporter also writes an optional `.contacts.gz` sidecar from the recorded hand–object triangles. The viewer loads it when the visitor enables **Contact patches**. Patches are sampled at about 60 Hz, with extra samples at the original contact start and end times. While the overlay is visible, the hand and object poses advance with the selected contact sample. Patches are rendered through surfaces so they can be inspected while scrubbing or orbiting. Color encodes penetration depth, with the darkest color at 0.25 mm and beyond.
 
@@ -89,7 +89,7 @@ The dataset section plays the supplied renders in a single video player. The 960
 
 The existing Hugging Face dataset repository gates raw recordings and the render archive. For anonymous playback from GitHub Pages, place approved preview GLBs, contact sidecars, and the catalog in a separate public, ungated Hugging Face repository. Use its `resolve/main/` URLs. The site has no server-side credential store, so keep access tokens out of the catalog and browser code.
 
-The task browser reads `static/demos/tasks.json`. Its categories use the **Skill** column of the [dataset card’s Task classification table](https://huggingface.co/datasets/vrmanipulation/vr_dataset#task-classification). The `video` field accepts paths relative to the catalog or absolute HTTPS media URLs. Keep the `sourceRevision` and entries current when the release changes.
+The task browser reads `static/demos/tasks.json` and displays the selected category’s task buttons in a horizontally scrollable row directly below the category tabs. Its categories use the **Skill** column of the [dataset card’s Task classification table](https://huggingface.co/datasets/vrmanipulation/vr_dataset#task-classification). The `video` field accepts paths relative to the catalog or absolute HTTPS media URLs. Keep the `sourceRevision` and entries current when the release changes.
 
 ## Retargeted robot beside the human demo
 

@@ -19,10 +19,10 @@ async function readCatalog(path) {
 }
 
 async function setUpDemos(panel) {
-  const { createDemoScene } = await import('./demo-scene.js?v=contact-timing');
+  const { createDemoScene } = await import('./demo-scene.js?v=orbit-without-controls');
   const canvas = panel.querySelector('.demo-canvas');
   const viewer = createDemoScene(canvas);
-  const retarget = await import('./retarget-pane.js?v=two-panels');
+  const retarget = await import('./retarget-pane.js?v=orbit-without-controls');
   const robot = panel.querySelector('.robot-stage') ? retarget.createTrajectory(panel, viewer) : null;
   const select = panel.querySelector('#demo-select');
   const play = panel.querySelector('#demo-play');

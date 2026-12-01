@@ -3,7 +3,7 @@
 :root { --primary-color:#72A3FE; --primary-hover:#72A3FE; --text-primary:#242334; --text-secondary:#535465; --text-light:#535465; --background-secondary:#f6f7fb; --gradient-accent:linear-gradient(90deg,#72A3FE,#88ccee); --plot-cyan:#88ccee; --plot-teal:#44aa99; --plot-rose:#cc6677; }
 body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--text-primary); }
 .site-header { border-bottom:1px solid #e5e3ed; padding:1rem 1.5rem; }
-.site-header nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.site-header nav { display:flex; justify-content:flex-end; align-items:center; gap:1rem; }
 .wordmark { font-size:1.4rem; font-weight:800; color:#72A3FE; }
 .pressure-mark { color:#44aa99; letter-spacing:.1rem; margin-left:.45rem; }
 .nav-links { display:flex; gap:1.6rem; font-size:.95rem; }
@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible { outline:3px soli
 @media(max-width:360px) { .site-header { padding:1rem .75rem; } .wordmark { font-size:1.15rem; } .pressure-mark { display:none; } .nav-links { gap:.65rem; } .cmu-logo { width:138px; } }
 
 /* Full-screen title/video hero and optically aligned institution marks. */
-:root { --logo-height:64px; }
+:root { --logo-height:44px; }
 .site-header { height:72px; display:flex; align-items:center; }
 .site-header nav { width:100%; }
 .publication-header { min-height:100svh; }
@@ -214,4 +214,19 @@ article.research-card { width:clamp(260px,var(--fig-h),460px); }
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   background: #e9e9e9;
+}
+
+/* Supplied horizontal CMU and Illinois wordmarks. */
+.institution-logos .cmu-logo { height:64px; }
+.institution-logos a:has(.cmu-logo) { height:64px; }
+.institution-logos .illinois-logo { height:36px; }
+@media(max-width:600px) {
+  .institution-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .institution-logos a { justify-self:center; max-width:100%; }
+  .institution-logos .cmu-logo,
+  .institution-logos .illinois-logo { width:100%; max-width:100%; height:auto; }
+  .institution-logos a:has(.cmu-logo),
+  .institution-logos a:has(.illinois-logo) { width:100%; height:48px; }
+  .institution-logos a:has(.berkeley-logo) { width:100%; }
+  .institution-logos .berkeley-logo { width:146.75%; height:auto; left:-23.375%; top:50%; transform:translateY(-50%); }
 }

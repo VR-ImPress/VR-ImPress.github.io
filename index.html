@@ -17,23 +17,24 @@
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/impress.css?v=aligned-sections">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=no-dataset-snap">
-  <link rel="stylesheet" href="static/css/demo-viewer.css?v=scrolling-tabs">
-  <link rel="stylesheet" href="static/css/proposals.css?v=two-panels">
+  <link rel="stylesheet" href="static/css/impress.css?v=institution-wordmarks">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=natural-scroll">
+  <link rel="stylesheet" href="static/css/demo-viewer.css?v=unified-tabs">
+  <link rel="stylesheet" href="static/css/proposals.css?v=concise-proposals">
+  <link rel="stylesheet" href="static/css/retargeting-videos.css">
   <script defer src="static/js/impress.js?v=visible-video-playback"></script>
   <script defer src="static/js/research-vertical.js?v=single-stage-heading"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
-  <script defer src="static/js/demo-viewer.js?v=two-panels"></script>
-  <script defer src="static/js/dataset-tasks.js?v=scrolling-tabs"></script>
+  <script defer src="static/js/demo-viewer.js?v=orbit-without-controls"></script>
+  <script defer src="static/js/dataset-tasks.js?v=unified-tabs"></script>
+  <script defer src="static/js/retargeting-videos.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <nav class="container is-max-desktop" aria-label="Main navigation">
-    <a class="wordmark" href="#">ImPress<span class="pressure-mark" aria-hidden="true">•••</span></a>
     <div class="nav-links"><a href="#overview">Overview</a><a href="#demos">Demos</a><a href="#research">Research</a><a href="#citation">Resources</a></div>
   </nav>
 </header>
@@ -56,12 +57,12 @@
 </section>
 <section class="author-section" aria-label="Authors and affiliations"><div class="container is-max-desktop has-text-centered">
   <div class="publication-authors">
-    <span class="author-block"><a href="https://yueminm.github.io">Yuemin Mao</a><sup>1,*</sup></span>
-    <span class="author-block"><a href="https://scholar.google.com/citations?hl=en&amp;user=vQqJhgEAAAAJ">Richard Xu</a><sup>2,*</sup></span>
-    <span class="author-block"><a href="https://uksangyoo.github.io">Uksang Yoo</a><sup>3,*</sup></span>
-    <span class="author-block"><a href="https://openreview.net/profile?id=~Romina_Mir1">Romina Mir</a><sup>1</sup></span>
-    <span class="author-block"><a href="https://kalieching.github.io">Kalie Ching</a><sup>1</sup></span>
-    <span class="author-block"><a href="https://jonfranc.com">Jonathan Francis</a><sup>4</sup></span>
+    <span class="author-block"><a href="https://yueminm.github.io">Yuemin Mao</a><sup>1,4,*</sup></span>
+    <span class="author-block"><a href="https://scholar.google.com/citations?hl=en&amp;user=vQqJhgEAAAAJ">Richard Xu</a><sup>1,2,*</sup></span>
+    <span class="author-block"><a href="https://uksangyoo.github.io">Uksang Yoo</a><sup>1,3,*</sup></span>
+    <span class="author-block"><a href="https://openreview.net/profile?id=~Romina_Mir1">Romina Mir</a><sup>1,4</sup></span>
+    <span class="author-block"><a href="https://kalieching.github.io">Kalie Ching</a><sup>1,4</sup></span>
+    <span class="author-block"><a href="https://jonfranc.com">Jonathan Francis</a><sup>1,4</sup></span>
     <span class="author-block"><a href="https://ichnow.ski">Jeffrey Ichnowski</a><sup>1</sup></span>
   </div>
   <p class="equal-contribution">* Equal contribution</p>
@@ -70,8 +71,8 @@
     <span><sup>3</sup> University of California, Berkeley</span><span><sup>4</sup> Bosch</span>
   </div>
   <div class="institution-logos" aria-label="Affiliated institutions">
-    <a href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"><img class="cmu-logo" src="static/images/logos/cmu-square.png" alt="Carnegie Mellon University"></a>
-    <a href="https://illinois.edu/" aria-label="University of Illinois at Urbana-Champaign"><img class="illinois-logo" src="static/images/logos/illinois.svg" alt="Illinois"></a>
+    <a href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"><img class="cmu-logo" src="static/images/logos/cmu-ri.png" alt="Carnegie Mellon University"></a>
+    <a href="https://illinois.edu/" aria-label="University of Illinois at Urbana-Champaign"><img class="illinois-logo" src="static/images/logos/illinois-wordmark.png" alt="Illinois"></a>
     <a href="https://www.berkeley.edu/" aria-label="University of California, Berkeley"><img class="berkeley-logo" src="static/images/logos/berkeley.png" alt="UC Berkeley"></a>
     <a href="https://www.bosch.com/" aria-label="Bosch"><img class="bosch-logo" src="static/images/logos/bosch.svg" alt="Bosch"></a>
   </div>
@@ -114,14 +115,12 @@
         </div>
         <div class="demo-pair">
           <div class="demo-stage">
-            <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"
-              aria-describedby="demo-help"></canvas>
+            <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"></canvas>
             <span class="pane-label" aria-hidden="true">Human demonstration</span>
             <p class="demo-status" role="status" id="demo-status">Loading the 3D viewer…</p>
           </div>
           <div class="demo-stage robot-stage" hidden>
-            <canvas class="robot-canvas" tabindex="0" aria-label="Retargeted robot replay of the same demonstration"
-              aria-describedby="demo-help"></canvas>
+            <canvas class="robot-canvas" tabindex="0" aria-label="Retargeted robot replay of the same demonstration"></canvas>
             <span class="pane-label robot-label" aria-hidden="true">Retargeted</span>
             <p class="demo-status robot-status" role="status" hidden></p>
           </div>
@@ -140,7 +139,6 @@
           <span id="demo-no-contact" hidden>No recorded hand–object contact</span>
         </div>
       </section>
-      <p class="demo-help" id="demo-help">Drag to orbit. Scroll or pinch to zoom. Use the timeline to scrub.</p>
       <noscript><p class="demo-help">Enable JavaScript to replay the 3D demos.</p></noscript>
     </div>
     <div class="demo-panel grasp-panel" data-grasp-catalog="static/demos/catalog.json?v=two-panels" hidden>
@@ -165,13 +163,39 @@
           <p class="demo-status robot-status" role="status" hidden></p>
         </div>
       </div>
-      <p class="grasp-window-note"></p>
-      <p class="pv-detail" aria-live="polite"></p>
       <div class="pv-table">
         <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
         <div class="pv-proposals"></div>
       </div>
       <p class="demo-help">One frame. Drag either view to orbit both; scroll or pinch to zoom.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="retargeting-videos" aria-labelledby="retargeting-videos-heading">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" id="retargeting-videos-heading">Retargeting videos</h2>
+    <div class="retargeting-panel">
+      <div class="demo-toolbar">
+        <label for="retargeting-task">Task</label>
+        <div class="select">
+          <select id="retargeting-task">
+            <option value="Cube_Handover_demo84">Cube Handover</option>
+            <option value="Dish_Racking_demo16">Dish Racking</option>
+            <option value="Handle_Turning_demo2">Handle Turning</option>
+            <option value="Handwheel_Rotation_demo45">Handwheel Rotation</option>
+            <option value="Mixer_Opening_demo99">Mixer Opening</option>
+            <option value="Mug_Flipping_demo93">Mug Flipping</option>
+            <option value="Precision_Peg_Insertion_demo95" data-baseline>Precision Peg Insertion</option>
+            <option value="Square_Peg_Insertion_demo52">Square Peg Insertion</option>
+          </select>
+        </div>
+      </div>
+      <div class="retargeting-grid" data-rollouts></div>
+      <details class="retargeting-baseline" hidden>
+        <summary>Kinematic baseline</summary>
+        <div class="retargeting-grid" data-baselines></div>
+      </details>
+      <noscript><p class="demo-help">Enable JavaScript to choose and play the retargeting videos.</p></noscript>
     </div>
   </div>
 </section>
@@ -181,11 +205,11 @@
     <div id="dataset-tasks" class="dataset-browser" data-task-catalog="static/demos/tasks.json?v=dataset-renders" hidden>
       <div class="task-tabs" role="tablist" aria-label="Task classification"></div>
       <div id="task-category-panel" role="tabpanel">
+        <ul class="task-results" aria-label="Choose a task video"></ul>
         <h3 id="render-title">Flip a mug upright</h3>
         <div class="dataset-render-layout">
           <video id="task-video" controls playsinline muted preload="metadata" data-autoplay-video width="960" height="540"
             aria-labelledby="render-title"></video>
-          <ul class="task-results" aria-label="Choose a task video"></ul>
         </div>
         <a id="task-replay" class="task-replay" href="#demos" hidden>Replay in interactive 3D</a>
       </div>
@@ -225,6 +249,7 @@
             <h3>From human to robot</h3>
             <a href="static/images/retargeting.png"><img src="static/images/retargeting.png" width="2000" height="1988" alt="Human, Robotiq, Allegro, and Sharpa executions of grasping, reorienting, aligning, and inserting an object."></a>
             <figcaption>Transfer demonstrations using contact pressure and object motion.</figcaption>
+            <a href="#retargeting-videos">Watch retargeting videos</a>
           </figure>
           <figure class="research-card">
             <h3>Evaluation tasks</h3>

@@ -56,12 +56,47 @@ export function createDemoScene(canvas) {
   let mixer;
   let action;
   let patches;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  orbit.autoRotateSpeed = 0.35;
+  let orbitEnabled = true;
+  let visible = false;
+  let orbitFrame = 0;
+  let previousTime = 0;
+
+  function tickOrbit(now) {
+    orbit.update(previousTime ? Math.min((now - previousTime) / 1000, 0.1) : 0);
+    previousTime = now;
+    orbitFrame = requestAnimationFrame(tickOrbit);
+  }
+
+  function updateOrbit() {
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame = 0;
+    previousTime = 0;
+    orbit.autoRotate = Boolean(model && orbitEnabled && visible && !document.hidden && !reducedMotion.matches);
+    if (orbit.autoRotate) orbitFrame = requestAnimationFrame(tickOrbit);
+  }
+
+  function stopOrbit() {
+    orbitEnabled = false;
+    updateOrbit();
+  }
+
+  orbit.addEventListener('start', stopOrbit);
+  canvas.addEventListener('keydown', stopOrbit);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateOrbit();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange', updateOrbit);
+  reducedMotion.addEventListener('change', updateOrbit);
 
   return {
     scene,
     camera,
     orbit,
     render,
+    stopOrbit,
     load: (url) => loader.loadAsync(url),
     dispose: disposeModel,
     clear() {
@@ -72,6 +107,7 @@ export function createDemoScene(canvas) {
         disposeModel(model);
         model = null;
       }
+      updateOrbit();
       if (patches) {
         patches.dispose();
         patches = null;
@@ -87,6 +123,8 @@ export function createDemoScene(canvas) {
       action = mixer.clipAction(clip).setLoop(THREE.LoopOnce, 1);
       action.clampWhenFinished = true;
       action.play();
+      orbitEnabled = true;
+      updateOrbit();
     },
     reset(demo) {
       const bounds = new THREE.Box3().setFromObject(model);
