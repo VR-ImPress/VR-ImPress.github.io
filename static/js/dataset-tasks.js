@@ -61,7 +61,7 @@
   function selectVideo(task, play) {
     if (activeTask !== task) {
       activeTask = task;
-      title.textContent = task.title;
+      title.textContent = `${categoryNames[task.category] ?? task.category}: ${task.title}`;
       video.src = new URL(task.video, catalog).href;
       replay.hidden = !task.demo || !demoPanel;
       for (const button of results.querySelectorAll('button')) {
