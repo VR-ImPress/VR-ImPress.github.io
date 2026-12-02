@@ -291,3 +291,125 @@
   .dataset-render-layout { grid-template-columns: minmax(0, 1fr); }
 
 }
+
+/* Two-level picker: a labelled "Category" row of folder tabs, then a labelled
+   "Task" row of pill chips, so the hierarchy reads at a glance. */
+.task-strip { grid-template-columns: 5.5rem 2rem minmax(0, 1fr) 2rem; }
+.task-strip-label {
+  align-self: center;
+  padding-left: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7c96;
+}
+.task-strip-categories .task-strip-label { padding-bottom: 0.65rem; }
+
+.task-strip + #task-category-panel .task-strip {
+  padding: 0.75rem 0;
+  box-shadow: inset 0 -1px #e3eaf3;
+}
+.task-results { gap: 0.4rem; }
+.task-results button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #d4e2ff;
+  border-radius: 999px;
+  background: white;
+  color: #364862;
+  font-size: 0.85rem;
+}
+.task-results button:hover { background: #edf3ff; }
+.task-results button[aria-pressed="true"] {
+  background: #283c5b;
+  border-color: #283c5b;
+  color: white;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .task-strip { grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem; }
+  .task-strip-label { grid-column: 1 / -1; padding: 0 0 0.35rem 0.75rem; }
+  .task-strip-categories .task-strip-label { padding-bottom: 0.35rem; }
+}
+
+/* Drag-to-scroll on the category and task rows. */
+.task-tabs, .task-results { cursor: grab; user-select: none; -webkit-user-select: none; }
+.task-tabs.is-dragging, .task-results.is-dragging { cursor: grabbing; }
+.task-tabs.is-dragging button, .task-results.is-dragging button { cursor: grabbing; pointer-events: none; }
+
+/* Dataset presented as a headline contribution at the top of stage 01. */
+#dataset-viewer.dataset-feature {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid #d4e2ff;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f3f7ff 0, white 14rem);
+}
+.research-v .dataset-feature > h3 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+.research-v .dataset-feature > p.dataset-pitch { margin: 0 0 1.1rem; font-size: 1.05rem; color: var(--text-secondary); }
+.dataset-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+.dataset-stats > div {
+  padding: 0.8rem 1rem;
+  border: 1px solid #e3eaf3;
+  border-radius: 12px;
+  background: white;
+}
+.dataset-stats dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7c96;
+}
+.dataset-stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #283c5b;
+  font-variant-numeric: tabular-nums;
+}
+.dataset-stats dd small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-secondary); }
+.research-v .research-card > a.dataset-download {
+  display: inline-block;
+  align-self: flex-start;
+  width: auto;
+  border: 0;
+  overflow: visible;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #72A3FE;
+  color: #16233a;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.research-v .research-card > a.dataset-download:hover { background: #5b93fb; color: #16233a; }
+.research-v .dataset-feature .dataset-browser { border: 1px solid #e3eaf3; border-radius: 12px; overflow: hidden; }
+
+.research-v .v-subhead {
+  margin: 1.5rem 0 -0.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e4e7ee;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7c96;
+}
+
+@media (max-width: 600px) {
+  #dataset-viewer.dataset-feature { padding: 1.1rem 0.9rem 1rem; }
+  .dataset-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dataset-stats dd { font-size: 1.45rem; }
+}
+
+/* Heading above the category/task browser. */
+.research-v .dataset-feature > .dataset-browser-title { margin: 0.25rem 0 0.6rem; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }

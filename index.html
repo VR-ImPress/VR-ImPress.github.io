@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/impress.css?v=institution-wordmarks">
   <link rel="stylesheet" href="static/css/research-vertical.css?v=flow-review">
-  <link rel="stylesheet" href="static/css/demo-viewer.css?v=unified-tabs">
+  <link rel="stylesheet" href="static/css/demo-viewer.css?v=task-preview">
   <link rel="stylesheet" href="static/css/proposals.css?v=tidy">
   <link rel="stylesheet" href="static/css/retargeting-videos.css">
   <script defer src="static/js/impress.js?v=vr-trio-2"></script>
@@ -28,7 +28,7 @@
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
   <script defer src="static/js/demo-viewer.js?v=tidy"></script>
-  <script defer src="static/js/dataset-tasks.js?v=category-title"></script>
+  <script defer src="static/js/dataset-tasks.js?v=drag-scroll"></script>
   <script defer src="static/js/retargeting-videos.js"></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
   <p class="equal-contribution">* Equal contribution</p>
   <div class="affiliations">
     <span><sup>1</sup> Carnegie Mellon University</span><span><sup>2</sup> University of Illinois at Urbana-Champaign</span>
-    <span><sup>3</sup> University of California, Berkeley</span><span><sup>4</sup> Bosch</span>
+    <span><sup>3</sup> University of California, Berkeley</span><span><sup>4</sup> Bosch Center for Artificial Intelligence</span>
   </div>
   <div class="institution-logos" aria-label="Affiliated institutions">
     <a href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"><img class="cmu-logo" src="static/images/logos/cmu-ri.png" alt="Carnegie Mellon University"></a>
@@ -90,41 +90,29 @@
   <details class="abstract-toggle" open>
   <summary><h2 class="title is-3">Abstract</h2></summary>
   <div class="content abstract-copy">
-    <p>Dexterous manipulation depends on how the hand interacts with an object and how the object interacts with its surroundings. Contact pressure provides a representation of these interactions and can guide their transfer from humans to robots. We present ImPress, a framework built around <strong>contact pressure for learning dexterous robot manipulation</strong> from immersive virtual reality (VR) human demonstrations.</p>
-    <p>First, the ImPress demonstration collection pipeline lets operators demonstrate manipulation tasks directly inside a physics simulator, recording dense contact pressure fields without instrumenting the hands or objects. The resulting ImPress dataset contains <strong>7,100 demonstrations of 71 contact-rich manipulation tasks</strong>. Each demonstration records hand-object and, where present, object-object contact pressure, and can be replayed directly in simulation.</p>
-    <p>Second, the ImPress retargeting pipeline uses the recorded pressure to guide where each robot makes contact during model predictive path integral (MPPI) control, without requiring correspondence between human and robot hand parts. Across eight tasks and three robot end effectors, it achieves a success rate of <strong>72.4% compared with 32.0%</strong> for the strongest baseline and leads on every task-embodiment pair.</p>
-    <p>Third, the ImPress policy learning pipeline trains diffusion policies on the retargeted trajectories and fine-tunes them with reinforcement learning, using a reward that preserves the robot&#x27;s contacts from its own successful executions. On test object initial states, contact-guided reinforcement learning improves average success <strong>from 32.9% with behavior cloning to 55.7%</strong>, versus 52.1% for motion-guided RL, with higher average success on all tasks.</p>
+    <p>Dexterous manipulation depends on how the hand interacts with an object and how the object interacts with its surroundings. Contact pressure provides a representation of these interactions and can guide their transfer from humans to robots. We present ImPress, a framework built around <strong>contact pressure</strong> for <strong>learning dexterous robot manipulation</strong> from <strong>immersive virtual reality (VR) human demonstrations</strong>.</p>
+    <p>First, the ImPress <strong>demonstration collection</strong> pipeline lets operators demonstrate manipulation tasks directly inside a physics simulator, recording dense contact pressure fields without instrumenting the hands or objects. The resulting ImPress dataset contains <strong>7,100 demonstrations of 71 contact-rich manipulation tasks</strong>. Each demonstration records hand-object and, where present, object-object contact pressure, and can be replayed directly in simulation.</p>
+    <p>Second, the ImPress <strong>retargeting</strong> pipeline uses the recorded pressure to guide where each robot makes contact during model predictive path integral (MPPI) control, without requiring correspondence between human and robot hand parts. Across eight tasks and three robot end effectors, it achieves <strong>a success rate of 72.4% compared with 32.0% for the strongest baseline</strong> and leads on every task-embodiment pair.</p>
+    <p>Third, the ImPress <strong>policy learning</strong> pipeline trains diffusion policies on the retargeted trajectories and fine-tunes them with reinforcement learning, using a reward that preserves the robot's contacts from its own successful executions. On test object initial states, contact-guided reinforcement learning <strong>improves average success from 32.9% with behavior cloning to 55.7%</strong>, versus 52.1% for motion-guided RL, with higher average success on all tasks.</p>
   </div>
   </details>
 </div></section>
 </div>
 <section class="research-v" id="research" aria-label="ImPress research pipeline">
-  <h2 class="v-bar" style="--i:0"><button type="button" aria-controls="stage-1"><span class="stage-number" aria-hidden="true">01</span><span class="v-bar-title">Dataset / demo collection</span></button><span class="v-bar-progress" aria-hidden="true"></span></h2>
+  <h2 class="v-bar" style="--i:0"><button type="button" aria-controls="stage-1"><span class="stage-number" aria-hidden="true">01</span><span class="v-bar-title">Dataset & Demo Collection</span></button><span class="v-bar-progress" aria-hidden="true"></span></h2>
   <div class="v-body" id="stage-1" style="--i:0">
     <div class="v-cards">
-          <figure class="research-card">
-            <h3>VR demonstration collection</h3>
-            <div class="vr-views" data-sync-group>
-              <section class="vr-group is-real" aria-label="Real world"><h4 class="vr-group-label">Real world</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>The operator, filmed by a phone</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-operator.jpg" src="static/videos/stages/vr-operator.mp4" aria-label="What the operator does"></video></figure></div></section>
-              <section class="vr-group is-sim" aria-label="Simulation"><h4 class="vr-group-label">Simulation</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>The same camera view</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-sim-camera-view.jpg" src="static/videos/stages/vr-sim-camera-view.mp4" aria-label="The simulation replayed from the real camera's viewpoint"></video></figure><figure class="stage-clip"><figcaption>The operator’s headset view</figcaption><video class="stage-video" muted loop playsinline preload="none" width="720" height="720" poster="static/videos/stages/vr-headset-view.jpg" src="static/videos/stages/vr-headset-view.mp4" aria-label="What the operator sees"></video></figure></div></section>
-            </div>
-          </figure>
-          <div class="card-row">
-          <figure class="research-card">
-            <h3>Hand control in simulation</h3>
-            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/hand-control.jpg" src="static/videos/stages/hand-control.mp4" aria-label="Tracked hand driving the simulated hand"></video></div>
-          </figure>
-          <figure class="research-card">
-            <h3>Recorded demonstration with contact pressure</h3>
-            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/recorded-contact.jpg" src="static/videos/stages/recorded-contact.mp4" aria-label="Recorded motion and contact pressure"></video></div>
-          </figure>
-          </div>
-          <figure class="research-card tasks-figure">
-            <h3>Task categories</h3>
-            <a href="static/images/composition/tasks.png"><img src="static/images/composition/tasks.png" width="1435" height="606" alt="71 tasks by category (outer ring) and by number of hands used (inner ring)." loading="lazy"></a>
-          </figure>
-          <div class="research-card panel-card" id="dataset-viewer">
-            <h3>Dataset and renders</h3>
+          <div class="research-card panel-card dataset-feature" id="dataset-viewer">
+            <h3>ImPress Dataset</h3>
+            <p class="dataset-pitch">VR human demonstrations recorded with dense hand-object and object-object contact pressure, each replayable directly in physics simulation.</p>
+            <dl class="dataset-stats">
+              <div><dt>Tasks</dt><dd>71</dd></div>
+              <div><dt>Demonstrations</dt><dd>7,100<small>100 per task</small></dd></div>
+              <div><dt>Categories</dt><dd>7</dd></div>
+              <div><dt>Objects</dt><dd>123</dd></div>
+            </dl>
+            <a class="dataset-download" href="https://huggingface.co/datasets/vrmanipulation/vr_dataset">Download on Hugging Face <span aria-hidden="true">→</span></a>
+            <h4 class="dataset-browser-title">Task Preview</h4>
             <div id="dataset-tasks" class="dataset-browser" data-task-catalog="static/demos/tasks.json?v=paper-categories" hidden>
               <div class="task-tabs" role="tablist" aria-label="Task classification"></div>
               <div id="task-category-panel" role="tabpanel">
@@ -142,7 +130,11 @@
                 aria-label="Rendered demonstration of flipping a mug upright"></video>
             </noscript>
           </div>
-          <div class="card-row composition-row">
+          <!-- <figure class="research-card tasks-figure">
+            <h3>Task categories</h3>
+            <a href="static/images/composition/tasks.png"><img src="static/images/composition/tasks.png" width="1435" height="606" alt="71 tasks by category (outer ring) and by number of hands used (inner ring)." loading="lazy"></a>
+          </figure> -->
+          <!-- <div class="card-row composition-row">
             <figure class="research-card">
               <h3>Demonstration length</h3>
               <a href="static/images/composition/demo-length.png"><img src="static/images/composition/demo-length.png" width="1109" height="524" alt="Seconds per demonstration for each task category, on a log scale; colours follow the task categories." loading="lazy"></a>
@@ -151,6 +143,24 @@
               <h3>Asset sources</h3>
               <a href="static/images/composition/asset-sources.png"><img src="static/images/composition/asset-sources.png" width="967" height="509" alt="Sources of the 123 objects." loading="lazy"></a>
             </figure>
+          </div> -->
+          <p class="v-subhead">How the demonstrations were collected</p>
+          <figure class="research-card">
+            <h3>VR Demo Collection</h3>
+            <div class="vr-views" data-sync-group>
+              <section class="vr-group is-real" aria-label="Real world"><h4 class="vr-group-label">Real world</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>What the operator does</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-operator.jpg" src="static/videos/stages/vr-operator.mp4" aria-label="What the operator does"></video></figure></div></section>
+              <section class="vr-group is-sim" aria-label="Simulation"><h4 class="vr-group-label">Simulation</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>What the operator does</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-sim-camera-view.jpg" src="static/videos/stages/vr-sim-camera-view.mp4" aria-label="The simulation replayed from the real camera's viewpoint"></video></figure><figure class="stage-clip"><figcaption>What the opeartor sees</figcaption><video class="stage-video" muted loop playsinline preload="none" width="720" height="720" poster="static/videos/stages/vr-headset-view.jpg" src="static/videos/stages/vr-headset-view.mp4" aria-label="What the operator sees"></video></figure></div></section>
+            </div>
+          </figure>
+          <div class="card-row">
+          <figure class="research-card">
+            <h3>Hand control in simulation</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/hand-control.jpg" src="static/videos/stages/hand-control.mp4" aria-label="Tracked hand driving the simulated hand"></video></div>
+          </figure>
+          <figure class="research-card">
+            <h3>Recorded demo with contact pressure</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/recorded-contact.jpg" src="static/videos/stages/recorded-contact.mp4" aria-label="Recorded motion and contact pressure"></video></div>
+          </figure>
           </div>
           <figure class="research-card">
             <h3>Contact on the hand</h3>

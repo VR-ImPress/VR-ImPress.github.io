@@ -24,9 +24,54 @@
     else if (item.right > bounds.right - 8) row.scrollLeft += item.right - bounds.right + 8;
   }
 
-  function addScrollControls(row, label) {
+  // Lets a mouse or pen drag the row sideways; touch already scrolls natively.
+  // A drag past a few pixels swallows the click so no tab gets selected by it.
+  function enableDragScroll(row) {
+    let startX = 0;
+    let startScroll = 0;
+    let pointer = null;
+    let dragged = false;
+    row.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch' || event.button !== 0) return;
+      pointer = event.pointerId;
+      startX = event.clientX;
+      startScroll = row.scrollLeft;
+      dragged = false;
+    });
+    row.addEventListener('pointermove', (event) => {
+      if (event.pointerId !== pointer) return;
+      const dx = event.clientX - startX;
+      if (!dragged && Math.abs(dx) < 5) return;
+      if (!dragged) {
+        dragged = true;
+        row.setPointerCapture(pointer);
+        row.classList.add('is-dragging');
+      }
+      row.scrollLeft = startScroll - dx;
+    });
+    const end = (event) => {
+      if (event.pointerId !== pointer) return;
+      pointer = null;
+      row.classList.remove('is-dragging');
+    };
+    row.addEventListener('pointerup', end);
+    row.addEventListener('pointercancel', end);
+    row.addEventListener('click', (event) => {
+      if (!dragged) return;
+      dragged = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    row.addEventListener('dragstart', (event) => event.preventDefault());
+  }
+
+  function addScrollControls(row, label, caption) {
     const strip = document.createElement('div');
-    strip.className = 'task-strip';
+    strip.className = `task-strip task-strip-${label}`;
+    const tag = document.createElement('span');
+    tag.className = 'task-strip-label';
+    tag.textContent = caption;
+    tag.setAttribute('aria-hidden', 'true');
     const previous = document.createElement('button');
     const next = document.createElement('button');
     for (const [button, direction] of [[previous, -1], [next, 1]]) {
@@ -38,19 +83,20 @@
       });
     }
     row.before(strip);
-    strip.append(previous, row, next);
+    strip.append(tag, previous, row, next);
     function update() {
       previous.disabled = row.scrollLeft <= 1;
       next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
     }
+    enableDragScroll(row);
     row.addEventListener('scroll', update, { passive: true });
     new ResizeObserver(update).observe(row);
     new MutationObserver(update).observe(row, { childList: true });
     update();
   }
 
-  addScrollControls(tabs, 'categories');
-  addScrollControls(results, 'tasks');
+  addScrollControls(tabs, 'categories', 'Category');
+  addScrollControls(results, 'tasks', 'Task');
 
   replay.addEventListener('click', () => {
     if (!activeTask?.demo || !demoPanel) return;

@@ -230,3 +230,17 @@ article.research-card { width:clamp(260px,var(--fig-h),460px); }
   .institution-logos a:has(.berkeley-logo) { width:100%; }
   .institution-logos .berkeley-logo { width:146.75%; height:auto; left:-23.375%; top:50%; transform:translateY(-50%); }
 }
+
+/* Keep all four institution marks on a single row on desktop; the row may
+   extend slightly past the narrow author container, centered on both sides. */
+@media(min-width:1024px) {
+  .institution-logos { flex-wrap:nowrap; gap:1.5rem; }
+}
+/* On tablets, use a balanced 2x2 grid instead of a 3+1 wrap. */
+@media(min-width:601px) and (max-width:1023px) {
+  .institution-logos { display:grid; grid-template-columns:repeat(2,auto); justify-content:center; justify-items:center; align-items:center; gap:1.25rem 2.5rem; }
+}
+
+/* One-line dataset summary under the "ImPress Dataset" heading. */
+.research-v .research-card>p.dataset-summary { margin:-.25rem 0 1rem; }
+.dataset-summary strong { color:var(--text-primary,#283c5b); }
