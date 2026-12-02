@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// Scene palette (Paper Colour Palettes): hand blue, used for human and robot hands alike.
+const HAND_COLOR = 0x72A3FE;
+
 function disposeModel(model) {
   const resources = new Set();
   model.traverse((node) => {
@@ -116,8 +119,16 @@ export function createDemoScene(canvas) {
     },
     setModel(asset, clip) {
       model = asset;
-      // Animated skinned meshes move well beyond their first-frame bounds.
-      model.traverse((node) => { if (node.isSkinnedMesh) node.frustumCulled = false; });
+      // Animated skinned meshes (the hands) move well beyond their first-frame bounds. Both hands take the
+      // scene palette's hand blue, rendered matte.
+      model.traverse((node) => {
+        if (!node.isSkinnedMesh) return;
+        node.frustumCulled = false;
+        for (const material of [node.material].flat()) {
+          material.color?.set(HAND_COLOR);
+          if ('roughness' in material) Object.assign(material, { roughness: 0.95, metalness: 0 });
+        }
+      });
       scene.add(model);
       mixer = new THREE.AnimationMixer(model);
       action = mixer.clipAction(clip).setLoop(THREE.LoopOnce, 1);

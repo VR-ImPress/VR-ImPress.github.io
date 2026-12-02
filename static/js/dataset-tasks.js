@@ -10,18 +10,11 @@
   const replay = browser.querySelector('#task-replay');
   const demoPanel = document.querySelector('[data-demo-catalog]');
   const catalog = new URL(browser.dataset.taskCatalog, document.baseURI);
-  const categoryNames = {
-    'insertion': 'Insertion',
-    'articulation': 'Articulation',
-    'pick and lift': 'Pick and lift',
-    'tool use': 'Tool use',
-    'furniture assembly': 'Furniture assembly',
-    'non-prehensile': 'Non-prehensile',
-    'reorientation': 'Reorientation',
-    'cap removal': 'Cap removal',
-    'screwing': 'Screwing',
-    'handover': 'Handover',
-  };
+  // Category order and names follow the paper's task table (Tasks in the ImPress dataset).
+  const categoryNames = Object.fromEntries([
+    'Insertion & Fitting', 'Articulated Objects', 'Screwing & Assembly', 'Pick & Place',
+    'Tool Use', 'In-Hand Reorientation', 'Non-Prehensile',
+  ].map((name) => [name, name]));
   let activeTask;
 
   function revealButton(row, button) {
@@ -104,7 +97,7 @@
       button.id = `task-category-tab-${index}`;
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', categoryPanel.id);
-      button.textContent = categoryNames[id] ?? id;
+      button.textContent = `${categoryNames[id] ?? id} (${categories.get(id).length})`;
       button.addEventListener('click', () => showCategory(index));
       tabs.append(button);
       return { id, button };
@@ -119,7 +112,7 @@
       });
       revealButton(tabs, button);
       categoryPanel.setAttribute('aria-labelledby', button.id);
-      results.setAttribute('aria-label', `${button.textContent} tasks`);
+      results.setAttribute("aria-label", `${categoryNames[id] ?? id} tasks`);
       results.replaceChildren(...visible.map(taskRow));
       if (!visible.includes(activeTask)) selectVideo(visible[0], false);
       results.scrollLeft = 0;
@@ -155,5 +148,5 @@
       return response.json();
     }).then(({ tasks }) => start(tasks)).catch(console.error);
   }, { rootMargin: '300px' });
-  observer.observe(browser.closest('section'));
+  observer.observe(browser.closest('.research-card, section'));
 })();

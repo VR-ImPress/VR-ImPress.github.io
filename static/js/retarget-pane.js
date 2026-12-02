@@ -46,7 +46,6 @@ function setPose(node, p) {
 }
 
 const robotMat = new THREE.MeshStandardMaterial({ color: ROBOT, roughness: 0.95, metalness: 0 });
-const ghostMat = new THREE.MeshStandardMaterial({ color: ROBOT, roughness: 0.95, transparent: true, opacity: 0.18, depthWrite: false });
 const targetGeo = new THREE.SphereGeometry(0.0028, 16, 12);
 const targetMat = new THREE.MeshStandardMaterial({ color: TARGET, roughness: 0.5 });
 const loader = new GLTFLoader();
@@ -186,11 +185,21 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
   const label = gp.querySelector('.robot-label');
   const status = gp.querySelector('.robot-status');
   const list = gp.querySelector('.pv-proposals');
-  const showAll = gp.querySelector('.pv-all');
   const human = createDemoScene(gp.querySelector('.grasp-human-canvas'));
   const view = robotView(gp.querySelector('.robot-canvas'), human);
   let demo = null, data = null, hand = null, group = null, sel = 0, token = 0, humanContact = null;
   const show = (text) => { status.textContent = text; status.hidden = !text; };
+  // Step through the proposals on a loop while the panel is on screen; picking one stops the loop.
+  let cycleTimer = 0, onScreen = false, cycling = true;
+  function scheduleCycle() {
+    clearInterval(cycleTimer);
+    cycleTimer = 0;
+    if (cycling && onScreen && !document.hidden && data?.ranked.length > 1) {
+      cycleTimer = setInterval(() => { sel = (sel + 1) % data.ranked.length; draw(); }, 1800);
+    }
+  }
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; scheduleCycle(); }).observe(gp);
+  document.addEventListener('visibilitychange', scheduleCycle);
   const cam = (d) => ({ ...d, cameraTarget: d.graspCameraTarget || d.cameraTarget, cameraOrbit: d.graspCameraOrbit || d.cameraOrbit });
 
   const usable = demos.filter((d) => d.retargeted);
@@ -254,6 +263,7 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
     label.textContent = `Grasp proposals · ${HAND_NAMES[h] || h} · pressure over the same window`;
     show('');
     draw();
+    scheduleCycle();
   }
 
   function buildList() {
@@ -270,7 +280,12 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
         + `<span class="pv-cover"><i style="--value:${cover ?? 0}%"></i></span><span class="pv-num">${cover ?? '–'}%</span>`;
       b.setAttribute('aria-label', `Proposal ranked ${i + 1}: screening cost ${p.screen_J.toFixed(1)}, `
         + `${cover ?? 'unknown'} percent of the human's pressure covered${p.chosen ? ', selected' : ''}`);
-      b.addEventListener('click', () => { sel = i; draw(); });
+      b.addEventListener('click', () => {
+        sel = i;
+        cycling = false;
+        scheduleCycle();
+        draw();
+      });
       list.appendChild(b);
     });
   }
@@ -279,11 +294,11 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
     if (!data) return;
     group.clear();
     data.ranked.forEach((p, j) => {
-      if (j !== sel && !showAll.checked) return;
+      if (j !== sel) return;
       data.shapes.forEach((s) => {
         const bp = p.body_pose[String(s.body)];
         if (!bp) return;
-        const m = new THREE.Mesh(s.geo, j === sel ? robotMat : ghostMat);
+        const m = new THREE.Mesh(s.geo, robotMat);
         setPose(m, bp);
         group.add(m);
       });
@@ -295,8 +310,6 @@ export function setUpGraspPanel(gp, demos, createDemoScene) {
   }
 
   select.addEventListener('change', () => { const d = usable.find((x) => x.id === select.value); if (d) load(d).catch(fail); });
-  showAll.addEventListener('change', draw);
-  gp.querySelector('.rt-reset').addEventListener('click', () => { if (demo) human.reset(cam(demo)); view.render(); });
   function fail(e) { console.error(e); show('The grasp proposals could not load.'); }
   if (usable.length) load(usable[0]).catch(fail);
 }

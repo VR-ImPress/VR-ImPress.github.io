@@ -18,24 +18,24 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/impress.css?v=institution-wordmarks">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=natural-scroll">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=flow-review">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=unified-tabs">
-  <link rel="stylesheet" href="static/css/proposals.css?v=concise-proposals">
+  <link rel="stylesheet" href="static/css/proposals.css?v=tidy">
   <link rel="stylesheet" href="static/css/retargeting-videos.css">
-  <script defer src="static/js/impress.js?v=visible-video-playback"></script>
+  <script defer src="static/js/impress.js?v=vr-trio-2"></script>
   <script defer src="static/js/research-vertical.js?v=single-stage-heading"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
-  <script defer src="static/js/demo-viewer.js?v=orbit-without-controls"></script>
-  <script defer src="static/js/dataset-tasks.js?v=unified-tabs"></script>
+  <script defer src="static/js/demo-viewer.js?v=tidy"></script>
+  <script defer src="static/js/dataset-tasks.js?v=paper-categories"></script>
   <script defer src="static/js/retargeting-videos.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <nav class="container is-max-desktop" aria-label="Main navigation">
-    <div class="nav-links"><a href="#overview">Overview</a><a href="#demos">Demos</a><a href="#research">Research</a><a href="#citation">Resources</a></div>
+    <div class="nav-links"><a href="#overview">Overview</a><a href="#stage-1">Dataset</a><a href="#stage-2">Retargeting</a><a href="#stage-3">Policy</a><a href="#citation">Resources</a></div>
   </nav>
 </header>
 <main id="main-content">
@@ -97,129 +97,6 @@
   </div>
   </details>
 </div></section>
-<section class="section" id="demos" aria-labelledby="demo-heading">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3" id="demo-heading">Interactive 3D demos</h2>
-    <div class="demo-panel" data-demo-catalog="static/demos/catalog.json?v=contact-timing">
-      <div class="demo-toolbar">
-        <label for="demo-select">Demonstration</label>
-        <select id="demo-select" class="demo-select" disabled></select>
-      </div>
-      <section class="rt-block rt-trajectory" aria-labelledby="rt-trajectory-title">
-        <div class="rt-head">
-          <h3 id="rt-trajectory-title">Full retargeting trajectory</h3>
-          <div class="pv-segment" role="group" aria-label="Robot end effector for the trajectory" hidden>
-            <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
-            <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
-          </div>
-        </div>
-        <div class="demo-pair">
-          <div class="demo-stage">
-            <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"></canvas>
-            <span class="pane-label" aria-hidden="true">Human demonstration</span>
-            <p class="demo-status" role="status" id="demo-status">Loading the 3D viewer…</p>
-          </div>
-          <div class="demo-stage robot-stage" hidden>
-            <canvas class="robot-canvas" tabindex="0" aria-label="Retargeted robot replay of the same demonstration"></canvas>
-            <span class="pane-label robot-label" aria-hidden="true">Retargeted</span>
-            <p class="demo-status robot-status" role="status" hidden></p>
-          </div>
-        </div>
-        <div class="demo-controls">
-          <button class="button" type="button" id="demo-play" disabled>Play</button>
-          <input id="demo-time" type="range" min="0" max="0" value="0" step="0.01"
-            aria-label="Playback position" disabled>
-          <span id="demo-clock">0.00 / 0.00 s</span>
-          <button class="button" type="button" id="demo-reset" disabled>Reset view</button>
-        </div>
-        <div class="demo-contact">
-          <label><input type="checkbox" id="demo-contact-toggle" disabled> Contact patches</label>
-          <span id="demo-contact-legend" title="Patches are visible through the hand and object surfaces." hidden><span class="contact-ramp" aria-hidden="true"></span> 0–0.25+ mm penetration</span>
-          <span id="demo-contact-status" role="status"></span>
-          <span id="demo-no-contact" hidden>No recorded hand–object contact</span>
-        </div>
-      </section>
-      <noscript><p class="demo-help">Enable JavaScript to replay the 3D demos.</p></noscript>
-    </div>
-    <div class="demo-panel grasp-panel" data-grasp-catalog="static/demos/catalog.json?v=two-panels" hidden>
-      <div class="demo-toolbar">
-        <label for="grasp-select">Grasp proposals</label>
-        <select id="grasp-select" class="demo-select grasp-select" disabled></select>
-        <div class="pv-segment" role="group" aria-label="Robot end effector for the grasp proposals">
-          <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
-          <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
-        </div>
-        <label class="pv-check"><input type="checkbox" class="pv-all"> Show all proposals</label>
-        <button class="button rt-reset" type="button">Reset view</button>
-      </div>
-      <div class="demo-pair">
-        <div class="demo-stage">
-          <canvas class="grasp-human-canvas" tabindex="0" aria-label="The human demonstration at the grasp, its contact over the grasp window shaded on the object"></canvas>
-          <span class="pane-label grasp-human-label" aria-hidden="true">Human</span>
-        </div>
-        <div class="demo-stage">
-          <canvas class="robot-canvas" tabindex="0" aria-label="Grasp proposals on the object, shaded by the human's pressure over the grasp window"></canvas>
-          <span class="pane-label robot-label" aria-hidden="true">Grasp proposals</span>
-          <p class="demo-status robot-status" role="status" hidden></p>
-        </div>
-      </div>
-      <div class="pv-table">
-        <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
-        <div class="pv-proposals"></div>
-      </div>
-      <p class="demo-help">One frame. Drag either view to orbit both; scroll or pinch to zoom.</p>
-    </div>
-  </div>
-</section>
-<section class="section" id="retargeting-videos" aria-labelledby="retargeting-videos-heading">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3" id="retargeting-videos-heading">Retargeting videos</h2>
-    <div class="retargeting-panel">
-      <div class="demo-toolbar">
-        <label for="retargeting-task">Task</label>
-        <div class="select">
-          <select id="retargeting-task">
-            <option value="Cube_Handover_demo84">Cube Handover</option>
-            <option value="Dish_Racking_demo16">Dish Racking</option>
-            <option value="Handle_Turning_demo2">Handle Turning</option>
-            <option value="Handwheel_Rotation_demo45">Handwheel Rotation</option>
-            <option value="Mixer_Opening_demo99">Mixer Opening</option>
-            <option value="Mug_Flipping_demo93">Mug Flipping</option>
-            <option value="Precision_Peg_Insertion_demo95" data-baseline>Precision Peg Insertion</option>
-            <option value="Square_Peg_Insertion_demo52">Square Peg Insertion</option>
-          </select>
-        </div>
-      </div>
-      <div class="retargeting-grid" data-rollouts></div>
-      <details class="retargeting-baseline" hidden>
-        <summary>Kinematic baseline</summary>
-        <div class="retargeting-grid" data-baselines></div>
-      </details>
-      <noscript><p class="demo-help">Enable JavaScript to choose and play the retargeting videos.</p></noscript>
-    </div>
-  </div>
-</section>
-<section class="section" id="dataset-viewer" aria-labelledby="dataset-viewer-heading">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3" id="dataset-viewer-heading">Dataset and renders</h2>
-    <div id="dataset-tasks" class="dataset-browser" data-task-catalog="static/demos/tasks.json?v=dataset-renders" hidden>
-      <div class="task-tabs" role="tablist" aria-label="Task classification"></div>
-      <div id="task-category-panel" role="tabpanel">
-        <ul class="task-results" aria-label="Choose a task video"></ul>
-        <h3 id="render-title">Flip a mug upright</h3>
-        <div class="dataset-render-layout">
-          <video id="task-video" controls playsinline muted preload="metadata" data-autoplay-video width="960" height="540"
-            aria-labelledby="render-title"></video>
-        </div>
-        <a id="task-replay" class="task-replay" href="#demos" hidden>Replay in interactive 3D</a>
-      </div>
-    </div>
-    <noscript>
-      <video class="overview-render" controls muted autoplay playsinline src="static/videos/renders/flip_mug_upright.mp4"
-        aria-label="Rendered demonstration of flipping a mug upright"></video>
-    </noscript>
-  </div>
-</section>
 </div>
 <section class="research-v" id="research" aria-label="ImPress research pipeline">
   <h2 class="v-bar" style="--i:0"><button type="button" aria-controls="stage-1"><span class="stage-number" aria-hidden="true">01</span><span class="v-bar-title">Dataset / demo collection</span></button><span class="v-bar-progress" aria-hidden="true"></span></h2>
@@ -227,17 +104,57 @@
     <div class="v-cards">
           <figure class="research-card">
             <h3>VR demonstration collection</h3>
-            <a href="static/images/data-collection.png"><img src="static/images/data-collection.png" width="1800" height="374" alt="VR collection setup and tracked hands driving simulated physical interaction."></a>
-            <figcaption>Record contact pressure and motion at each simulation step.</figcaption>
+            <div class="vr-views" data-sync-group>
+              <section class="vr-group is-real" aria-label="Real world"><h4 class="vr-group-label">Real world</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>The operator, filmed by a phone</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-operator.jpg" src="static/videos/stages/vr-operator.mp4" aria-label="What the operator does"></video></figure></div></section>
+              <section class="vr-group is-sim" aria-label="Simulation"><h4 class="vr-group-label">Simulation</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>The same camera view</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-sim-camera-view.jpg" src="static/videos/stages/vr-sim-camera-view.mp4" aria-label="The simulation replayed from the real camera's viewpoint"></video></figure><figure class="stage-clip"><figcaption>The operator’s headset view</figcaption><video class="stage-video" muted loop playsinline preload="none" width="720" height="720" poster="static/videos/stages/vr-headset-view.jpg" src="static/videos/stages/vr-headset-view.mp4" aria-label="What the operator sees"></video></figure></div></section>
+            </div>
+          </figure>
+          <div class="card-row">
+          <figure class="research-card">
+            <h3>Hand control in simulation</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/hand-control.jpg" src="static/videos/stages/hand-control.mp4" aria-label="Tracked hand driving the simulated hand"></video></div>
           </figure>
           <figure class="research-card">
-            <h3>Dataset composition</h3>
-            <a href="static/images/dataset-composition.png"><img src="static/images/dataset-composition.png" width="1412" height="1500" alt="Dataset breakdown by task category, duration, objects, and contact type."></a>
-            <figcaption>7,100 demonstrations across 71 contact-rich tasks.</figcaption>
+            <h3>Recorded demonstration with contact pressure</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/recorded-contact.jpg" src="static/videos/stages/recorded-contact.mp4" aria-label="Recorded motion and contact pressure"></video></div>
           </figure>
+          </div>
+          <figure class="research-card tasks-figure">
+            <h3>Task categories</h3>
+            <a href="static/images/composition/tasks.png"><img src="static/images/composition/tasks.png" width="1435" height="606" alt="71 tasks by category (outer ring) and by number of hands used (inner ring)." loading="lazy"></a>
+          </figure>
+          <div class="research-card panel-card" id="dataset-viewer">
+            <h3>Dataset and renders</h3>
+            <div id="dataset-tasks" class="dataset-browser" data-task-catalog="static/demos/tasks.json?v=paper-categories" hidden>
+              <div class="task-tabs" role="tablist" aria-label="Task classification"></div>
+              <div id="task-category-panel" role="tabpanel">
+                <ul class="task-results" aria-label="Choose a task video"></ul>
+                <h3 id="render-title">Mug Flipping</h3>
+                <div class="dataset-render-layout">
+                  <video id="task-video" controls playsinline muted preload="metadata" data-autoplay-video width="960" height="540"
+                    aria-labelledby="render-title"></video>
+                </div>
+                <a id="task-replay" class="task-replay" href="#demo-panel" hidden>Replay in interactive 3D</a>
+              </div>
+            </div>
+            <noscript>
+              <video class="overview-render" controls muted autoplay playsinline src="static/videos/renders/flip_mug_upright.mp4"
+                aria-label="Rendered demonstration of flipping a mug upright"></video>
+            </noscript>
+          </div>
+          <div class="card-row composition-row">
+            <figure class="research-card">
+              <h3>Demonstration length</h3>
+              <a href="static/images/composition/demo-length.png"><img src="static/images/composition/demo-length.png" width="1109" height="524" alt="Seconds per demonstration for each task category, on a log scale; colours follow the task categories." loading="lazy"></a>
+            </figure>
+            <figure class="research-card">
+              <h3>Asset sources</h3>
+              <a href="static/images/composition/asset-sources.png"><img src="static/images/composition/asset-sources.png" width="967" height="509" alt="Sources of the 123 objects." loading="lazy"></a>
+            </figure>
+          </div>
           <figure class="research-card">
-            <h3>Task examples</h3>
-            <a href="static/images/example-tasks.png"><img src="static/images/example-tasks.png" width="1800" height="1198" alt="Examples of contact-rich manipulation tasks in the ImPress dataset."></a>
+            <h3>Contact on the hand</h3>
+            <a href="static/images/composition/hand-contact.png"><img src="static/images/composition/hand-contact.png" width="1750" height="527" alt="Hand-object contact over all demonstrations, palm view, with the index fingertip enlarged." loading="lazy"></a>
           </figure>
     </div>
     <span class="v-end" aria-hidden="true"></span>
@@ -246,15 +163,118 @@
   <div class="v-body" id="stage-2" style="--i:1">
     <div class="v-cards">
           <figure class="research-card">
-            <h3>From human to robot</h3>
-            <a href="static/images/retargeting.png"><img src="static/images/retargeting.png" width="2000" height="1988" alt="Human, Robotiq, Allegro, and Sharpa executions of grasping, reorienting, aligning, and inserting an object."></a>
-            <figcaption>Transfer demonstrations using contact pressure and object motion.</figcaption>
-            <a href="#retargeting-videos">Watch retargeting videos</a>
+            <h3>From human demonstration to robot</h3>
+            <div class="stage-clips"><figure class="stage-clip"><figcaption>Human demonstration</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/segmentation-human.jpg" src="static/videos/stages/segmentation-human.mp4" aria-label="Human demonstration"></video></figure><figure class="stage-clip"><figcaption>Retargeted to Robotiq</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/segmentation-robot.jpg" src="static/videos/stages/segmentation-robot.mp4" aria-label="Retargeted to Robotiq"></video></figure></div>
           </figure>
           <figure class="research-card">
-            <h3>Evaluation tasks</h3>
-            <a href="static/images/retargeting-tasks.png"><img src="static/images/retargeting-tasks.png" width="1500" height="331" alt="Representative tasks used to evaluate retargeting."></a>
+            <h3>Contact pressure-guided grasp initialization</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="976" poster="static/videos/stages/grasp-initialization.jpg" src="static/videos/stages/grasp-initialization.mp4" aria-label="Grasp proposals, one at a time"></video></div>
           </figure>
+          <div class="research-card panel-card">
+            <h3>Interactive 3D: grasp proposals</h3>
+            <div class="demo-panel grasp-panel" data-grasp-catalog="static/demos/catalog.json?v=two-panels" hidden>
+              <div class="demo-toolbar">
+                <label for="grasp-select">Grasp proposals</label>
+                <select id="grasp-select" class="demo-select grasp-select" disabled></select>
+                <div class="pv-segment" role="group" aria-label="Robot end effector for the grasp proposals">
+                  <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
+                  <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
+                </div>
+              </div>
+              <div class="demo-pair">
+                <div class="demo-stage">
+                  <canvas class="grasp-human-canvas" tabindex="0" aria-label="The human demonstration at the grasp, its contact over the grasp window shaded on the object"></canvas>
+                  <span class="pane-label grasp-human-label" aria-hidden="true">Human</span>
+                </div>
+                <div class="demo-stage">
+                  <canvas class="robot-canvas" tabindex="0" aria-label="Grasp proposals on the object, shaded by the human's pressure over the grasp window"></canvas>
+                  <span class="pane-label robot-label" aria-hidden="true">Grasp proposals</span>
+                  <p class="demo-status robot-status" role="status" hidden></p>
+                </div>
+              </div>
+              <div class="pv-table">
+                <div class="pv-head" aria-hidden="true"><span></span><span>Screening cost, lower is better</span><span>Human pressure covered</span></div>
+                <div class="pv-proposals"></div>
+              </div>
+            </div>
+          </div>
+          <figure class="research-card">
+            <h3>Model predictive path integral (MPPI) control</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/mppi-replanning.jpg" src="static/videos/stages/mppi-replanning.mp4" aria-label="MPPI rollout with replanning timeline"></video></div>
+            <ul class="media-key" aria-label="Timeline key"><li><i class="k-bar" style="--c:#B4CFFE"></i>Contact window</li><li><i class="k-bar" style="--c:#72A3FE"></i>Plan 3 s ahead</li><li><i class="k-bar is-short" style="--c:#1B4290"></i>Execute the first 0.25 s</li><li><i class="k-ticks"></i>Replan</li><li><i class="k-dot"></i>Now</li></ul>
+          </figure>
+          <figure class="research-card">
+            <h3>Contact pressure-guided sampling</h3>
+            <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/guided-sampling.jpg" src="static/videos/stages/guided-sampling.mp4" aria-label="MPPI samples, one at a time"></video></div>
+          </figure>
+          <div class="research-card panel-card" id="demos">
+            <h3 id="rt-trajectory-title">Interactive 3D: human demonstration and retargeted robot</h3>
+            <div class="demo-panel" id="demo-panel" data-demo-catalog="static/demos/catalog.json?v=contact-timing">
+              <div class="demo-toolbar">
+                <label for="demo-select">Demonstration</label>
+                <select id="demo-select" class="demo-select" disabled></select>
+              </div>
+              <section class="rt-block rt-trajectory" aria-labelledby="rt-trajectory-title">
+                <div class="rt-head">
+                  <div class="pv-segment" role="group" aria-label="Robot end effector for the trajectory" hidden>
+                    <button type="button" data-hand="sharpa" aria-pressed="true">Sharpa hand</button>
+                    <button type="button" data-hand="gripper" aria-pressed="false">Parallel gripper</button>
+                  </div>
+                </div>
+                <div class="demo-pair">
+                  <div class="demo-stage">
+                    <canvas class="demo-canvas" tabindex="0" aria-label="Interactive 3D replay"></canvas>
+                    <span class="pane-label" aria-hidden="true">Human demonstration</span>
+                    <p class="demo-status" role="status" id="demo-status">Loading the 3D viewer…</p>
+                  </div>
+                  <div class="demo-stage robot-stage" hidden>
+                    <canvas class="robot-canvas" tabindex="0" aria-label="Retargeted robot replay of the same demonstration"></canvas>
+                    <span class="pane-label robot-label" aria-hidden="true">Retargeted</span>
+                    <p class="demo-status robot-status" role="status" hidden></p>
+                  </div>
+                </div>
+                <div class="demo-controls">
+                  <button class="button" type="button" id="demo-play" disabled>Play</button>
+                  <input id="demo-time" type="range" min="0" max="0" value="0" step="0.01"
+                    aria-label="Playback position" disabled>
+                  <span id="demo-clock">0.00 / 0.00 s</span>
+                </div>
+                <div class="demo-contact">
+                  <label><input type="checkbox" id="demo-contact-toggle" disabled> Contact patches</label>
+                  <span id="demo-contact-legend" title="Patches are visible through the hand and object surfaces." hidden><span class="contact-ramp" aria-hidden="true"></span> 0–0.25+ mm penetration</span>
+                  <span id="demo-contact-status" role="status"></span>
+                  <span id="demo-no-contact" hidden>No recorded hand–object contact</span>
+                </div>
+              </section>
+              <noscript><p class="demo-help">Enable JavaScript to replay the 3D demos.</p></noscript>
+            </div>
+          </div>
+          <div class="research-card panel-card" id="retargeting-videos">
+            <h3>Cross-embodiment retargeting videos</h3>
+            <div class="retargeting-panel">
+              <div class="demo-toolbar">
+                <label for="retargeting-task">Task</label>
+                <div class="select">
+                  <select id="retargeting-task">
+                    <option value="Cube_Handover_demo84">Cube Handover</option>
+                    <option value="Dish_Racking_demo16">Dish Racking</option>
+                    <option value="Handle_Turning_demo2">Handle Turning</option>
+                    <option value="Handwheel_Rotation_demo45">Handwheel Rotation</option>
+                    <option value="Mixer_Opening_demo99">Mixer Opening</option>
+                    <option value="Mug_Flipping_demo93">Mug Flipping</option>
+                    <option value="Precision_Peg_Insertion_demo95" data-baseline>Precision Peg Insertion</option>
+                    <option value="Square_Peg_Insertion_demo52">Square Peg Insertion</option>
+                  </select>
+                </div>
+              </div>
+              <div class="retargeting-grid" data-rollouts></div>
+              <details class="retargeting-baseline" hidden>
+                <summary>Kinematic baseline</summary>
+                <div class="retargeting-grid" data-baselines></div>
+              </details>
+              <noscript><p class="demo-help">Enable JavaScript to choose and play the retargeting videos.</p></noscript>
+            </div>
+          </div>
           <article class="research-card">
             <h3>Retargeting success</h3>
             <div class="retargeting-result"><strong>72.4%</strong><p>Compared with 32.0% for the strongest baseline across eight tasks and three robot end effectors.</p></div>
@@ -268,16 +288,26 @@
           <article class="research-card">
             <h3>Training pipeline</h3>
             <ol class="training-flow" aria-label="Policy training stages"><li>Retargeted trajectories</li><li>Diffusion policy</li><li>Contact-guided RL</li></ol>
-            <p>Fine-tune diffusion policies using contacts from successful robot executions.</p>
           </article>
+          <figure class="research-card">
+            <h3>Behavior cloning and RL fine-tuning</h3>
+            <div class="stage-clips quad"><figure class="stage-clip"><figcaption>Behavior cloning prior</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/policy-bc-prior.jpg" src="static/videos/stages/policy-bc-prior.mp4" aria-label="Behavior cloning prior"></video></figure><figure class="stage-clip"><figcaption>Kinematic reward</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/policy-kinematic-reward.jpg" src="static/videos/stages/policy-kinematic-reward.mp4" aria-label="Kinematic reward"></video></figure><figure class="stage-clip"><figcaption>Contact reward</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/policy-contact-reward.jpg" src="static/videos/stages/policy-contact-reward.mp4" aria-label="Contact reward"></video></figure><figure class="stage-clip"><figcaption>Fine-tuned policy</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/policy-fine-tuned.jpg" src="static/videos/stages/policy-fine-tuned.mp4" aria-label="Fine-tuned policy"></video></figure></div>
+          </figure>
+          <figure class="research-card">
+            <h3>Policy rollouts <span class="speed-badge">2× speed</span></h3>
+            <div class="labelled-grid"><div class="lg-cols" aria-hidden="true"><span>Mixer Opening</span><span>Handle Turning</span><span>Dish Racking</span><span>Mug Flipping</span></div><div class="lg-rows" aria-hidden="true"><span>Robotiq</span><span>Allegro</span><span>Sharpa</span></div><div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1920" height="810" poster="static/videos/stages/policy-rollouts.jpg" src="static/videos/stages/policy-rollouts.mp4" aria-label="Policy rollouts: rows Robotiq, Allegro, Sharpa; columns Mixer Opening, Handle Turning, Dish Racking, Mug Flipping"></video></div></div>
+          </figure>
+          <figure class="research-card">
+            <h3>Behavior cloning vs. contact-guided RL</h3>
+            <div class="stage-clips quad"><figure class="stage-clip"><figcaption>Dish Racking · Sharpa — behavior cloning</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/dish-bc.jpg" src="static/videos/stages/dish-bc.mp4" aria-label="Dish Racking · Sharpa — behavior cloning"></video></figure><figure class="stage-clip"><figcaption>Dish Racking · Sharpa — contact-guided RL</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/dish-rl.jpg" src="static/videos/stages/dish-rl.mp4" aria-label="Dish Racking · Sharpa — contact-guided RL"></video></figure><figure class="stage-clip"><figcaption>Mug Flipping · Allegro — behavior cloning</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/mug-bc.jpg" src="static/videos/stages/mug-bc.mp4" aria-label="Mug Flipping · Allegro — behavior cloning"></video></figure><figure class="stage-clip"><figcaption>Mug Flipping · Allegro — contact-guided RL</figcaption><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/mug-rl.jpg" src="static/videos/stages/mug-rl.mp4" aria-label="Mug Flipping · Allegro — contact-guided RL"></video></figure></div>
+          </figure>
           <article class="research-card">
-            <h3>Policy success rates</h3>
+            <h3>Policy success on unseen object configurations</h3>
             <div class="policy-results" aria-label="Success on test object initial states">
               <div><span>Behavior cloning</span><div class="bar-track"><div class="bar baseline" style="--value:32.9%"></div></div><strong>32.9%</strong></div>
               <div><span>Motion-guided RL</span><div class="bar-track"><div class="bar motion" style="--value:52.1%"></div></div><strong>52.1%</strong></div>
               <div><span>Contact-guided RL</span><div class="bar-track"><div class="bar ours" style="--value:55.7%"></div></div><strong>55.7%</strong></div>
             </div>
-            <p class="results-note">Success on test object initial states, as reported in the current manuscript. Bars use a 0–100% scale.</p>
           </article>
     </div>
     <span class="v-end" aria-hidden="true"></span>

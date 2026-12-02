@@ -19,16 +19,15 @@ async function readCatalog(path) {
 }
 
 async function setUpDemos(panel) {
-  const { createDemoScene } = await import('./demo-scene.js?v=orbit-without-controls');
+  const { createDemoScene } = await import('./demo-scene.js?v=palette-hands');
   const canvas = panel.querySelector('.demo-canvas');
   const viewer = createDemoScene(canvas);
-  const retarget = await import('./retarget-pane.js?v=orbit-without-controls');
+  const retarget = await import('./retarget-pane.js?v=tidy');
   const robot = panel.querySelector('.robot-stage') ? retarget.createTrajectory(panel, viewer) : null;
   const select = panel.querySelector('#demo-select');
   const play = panel.querySelector('#demo-play');
   const seek = panel.querySelector('#demo-time');
   const clock = panel.querySelector('#demo-clock');
-  const reset = panel.querySelector('#demo-reset');
   const toggle = panel.querySelector('#demo-contact-toggle');
   const legend = panel.querySelector('#demo-contact-legend');
   const contactStatus = panel.querySelector('#demo-contact-status');
@@ -62,7 +61,7 @@ async function setUpDemos(panel) {
   }
 
   function setEnabled(ready) {
-    play.disabled = seek.disabled = reset.disabled = !ready;
+    play.disabled = seek.disabled = !ready;
     toggle.disabled = !ready || !current?.contacts;
   }
 
@@ -138,7 +137,6 @@ async function setUpDemos(panel) {
     pause();
     seekTo(Number(seek.value));
   });
-  reset.addEventListener('click', () => viewer.reset(current));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
   });
@@ -216,8 +214,9 @@ if (panel && location.protocol === 'file:') {
     link,
   );
 } else if (panel) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
+  // The grasp-proposal panel comes first on the page and shares this catalog, so either panel starts both.
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
     observer.disconnect();
     setUpDemos(panel).catch(() => {
       document.querySelector('#demo-status').textContent =
@@ -225,4 +224,6 @@ if (panel && location.protocol === 'file:') {
     });
   }, { rootMargin: '300px' });
   observer.observe(panel);
+  const grasp = document.querySelector('.grasp-panel');
+  if (grasp) observer.observe(grasp.closest('.research-card') || grasp);
 }

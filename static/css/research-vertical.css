@@ -23,10 +23,10 @@ html.snap-page { scroll-snap-type:none; }
 .v-cards { display:flex; flex-direction:column; gap:clamp(2.5rem,7vh,4.5rem); margin-bottom:clamp(2.5rem,7vh,4.5rem); }
 /* scroll-snap-align:none overrides the main page's per-card snapping, which would add extra stops mid-stage. */
 .research-v .research-card { display:flex; flex-direction:column; align-items:flex-start; width:100%; margin:0; scroll-snap-align:none; }
-.research-v .research-card h3 { font-size:1.2rem; font-weight:700; margin:0 0 .85rem; }
-.research-v .research-card a { display:block; width:100%; line-height:0; border:1px solid #e4e7ee; border-radius:12px; overflow:hidden; background:white; }
+.research-v .research-card>h3 { font-size:1.2rem; font-weight:700; margin:0 0 .85rem; }
+.research-v .research-card>a { display:block; width:100%; box-sizing:border-box; line-height:0; border:1px solid #e4e7ee; border-radius:12px; overflow:hidden; background:white; }
 .research-v .research-card img { display:block; width:100%; height:auto; max-width:100%; max-height:none; }
-.research-v .research-card figcaption,.research-v .research-card>p { max-width:70ch; margin:.85rem 0 0; font-size:1rem; line-height:1.6; color:var(--text-secondary); text-align:left; }
+.research-v .research-card>figcaption,.research-v .research-card>p { max-width:70ch; margin:.85rem 0 0; font-size:1rem; line-height:1.6; color:var(--text-secondary); text-align:left; }
 .research-v .retargeting-result { display:flex; flex-direction:column; justify-content:center; width:100%; padding:2rem 2.25rem; border-left:4px solid #72A3FE; background:#f6f7fb; border-radius:12px; }
 .research-v .retargeting-result strong { font-size:clamp(2.75rem,6vw,4.25rem); line-height:1.1; color:#283c5b; }
 .research-v .retargeting-result p { margin-top:.75rem; color:var(--text-secondary); line-height:1.6; }
@@ -38,7 +38,58 @@ html.snap-page { scroll-snap-type:none; }
 .research-v .policy-results>div { grid-template-columns:150px 1fr 60px; gap:.75rem; margin:1rem 0; }
 .research-v .results-note { text-align:left; margin:.75rem 0 0; }
 
+/* Stage videos from the supplementary video, and the interactive panels placed inside each stage. */
+.research-v .stage-frame,.research-v .stage-clip video { width:100%; border:1px solid #e4e7ee; border-radius:12px; overflow:hidden; background:white; line-height:0; }
+.research-v .stage-video { display:block; width:100%; height:auto; background:#eceef2; }
+.research-v .stage-clip video { display:block; height:auto; }
+.research-v .stage-clips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; width:100%; align-items:end; }
+/* VR collection: the real-world view on one side, the two simulated views on the other, each in a labelled box. */
+.research-v .vr-views { display:grid; grid-template-columns:514fr 1234fr; gap:1rem; width:100%; align-items:stretch; }
+.research-v .vr-group { min-width:0; padding:.75rem; border-radius:14px; border:1.5px solid; }
+.research-v .vr-group.is-real { background:#f4f2ef; border-color:#d9d3ca; }
+.research-v .vr-group.is-sim { background:#eef4ff; border-color:#b9d0fb; }
+.research-v .vr-group-label { display:inline-block; margin:0 0 .65rem; padding:.2rem .65rem; border-radius:999px; font-size:.8rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:white; }
+.research-v .is-real .vr-group-label { background:#5b534a; }
+.research-v .is-sim .vr-group-label { background:#447ddf; }
+.research-v .vr-group .stage-clips { gap:.6rem; }
+.research-v .is-real .stage-clips { grid-template-columns:minmax(0,1fr); }
+.research-v .is-sim .stage-clips { grid-template-columns:514fr 720fr; }
+/* Rows of two compact cards. */
+.research-v .card-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; align-items:start; }
+/* Each card spans the row's two tracks (heading, media) through a subgrid, so the media line up even when one heading wraps. */
+.research-v .card-row:not(.composition-row) { grid-template-rows:auto auto; row-gap:0; }
+.research-v .card-row:not(.composition-row)>.research-card { display:grid; grid-row:span 2; grid-template-rows:subgrid; align-items:end; }
+.research-v .card-row:not(.composition-row)>.research-card>h3 { align-self:end; }
+.research-v .card-row .research-card>h3 { font-size:1.05rem; }
+.research-v .composition-row { grid-template-columns:1109fr 967fr; align-items:start; }
+.research-v .tasks-figure>a { max-width:760px; }
+.research-v .stage-clip { margin:0; min-width:0; }
+.research-v .stage-clip figcaption { margin:0 0 .4rem; font-size:.9rem; font-weight:600; line-height:1.4; color:var(--text-primary); text-align:left; }
+.research-v .panel-card { scroll-margin-top:calc(var(--n) * var(--hs) + .5rem); }
+.research-v .panel-card>.demo-panel,.research-v .panel-card>.retargeting-panel,.research-v .panel-card>.dataset-browser { width:100%; }
+.research-v .panel-card>.grasp-panel { margin-top:0; }
+
+/* Row/column labels around a grid video, and a key under a video with an unlabelled timeline. */
+.research-v .labelled-grid { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; gap:.35rem .5rem; width:100%; }
+.research-v .lg-cols { grid-column:2; display:grid; grid-template-columns:repeat(4,1fr); }
+.research-v .lg-rows { grid-column:1; grid-row:2; display:grid; grid-template-rows:repeat(3,1fr); }
+.research-v .labelled-grid>.stage-frame { grid-column:2; grid-row:2; }
+.research-v .lg-cols span,.research-v .lg-rows span { font-size:.85rem; font-weight:600; color:var(--text-primary); }
+.research-v .lg-cols span { text-align:center; }
+.research-v .lg-rows span { writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; }
+.research-v .speed-badge { display:inline-block; margin-left:.4rem; padding:.1rem .5rem; border-radius:999px; background:#edf3ff; color:#283c5b; font-size:.8rem; font-weight:600; vertical-align:middle; }
+.research-v .media-key { display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; margin:.65rem 0 0; padding:0; list-style:none; font-size:.85rem; color:var(--text-secondary); }
+.research-v .media-key li { display:flex; align-items:center; gap:.45rem; }
+.research-v .media-key i { display:inline-block; flex:none; }
+.research-v .k-bar { width:28px; height:8px; border-radius:2px; background:var(--c); }
+.research-v .k-bar.is-short { width:14px; }
+.research-v .k-ticks { width:28px; height:10px; background:repeating-linear-gradient(90deg,#6C7278 0 1px,transparent 1px 9px); }
+.research-v .k-dot { width:10px; height:10px; border-radius:50%; background:#1B4290; box-shadow:0 0 0 2px white,0 0 0 3px #1B4290; }
+
 @media(max-width:768px) {
+  .research-v .lg-cols span,.research-v .lg-rows span { font-size:.7rem; }
+  .research-v .card-row { grid-template-columns:minmax(0,1fr); row-gap:2rem; }
+  .research-v .card-row:not(.composition-row)>.research-card { grid-row:auto; grid-template-rows:auto auto; }
   .research-v { --gutter:1.25rem; }
 }
 
@@ -47,4 +98,8 @@ html.snap-page { scroll-snap-type:none; }
   .v-bar button { gap:.85rem; }
   .research-v .policy-results>div { grid-template-columns:1fr 55px; }
   .research-v .policy-results span { grid-column:1/-1; }
+  .research-v .stage-clips.quad { grid-template-columns:minmax(0,1fr); }
+  .research-v .vr-views { grid-template-columns:minmax(0,1fr); }
+  .research-v .vr-views .is-real .stage-clip { max-width:60%; }
+  .research-v .card-row,.research-v .composition-row { grid-template-columns:minmax(0,1fr); }
 }

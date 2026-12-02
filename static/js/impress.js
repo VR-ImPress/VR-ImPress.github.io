@@ -115,17 +115,20 @@
   layout();
 })();
 
-const autoplayVideos = document.querySelectorAll('.hero-mosaic video, [data-autoplay-video]');
-if (autoplayVideos.length) {
+// Every video on the page loops and plays while it is on screen and the tab is visible, including videos added
+// later (the task and retargeting browsers swap theirs in). A video the viewer pauses stays paused until they
+// play it again or its source changes.
+(() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const visibleVideos = new Set();
   const pausedByUser = new WeakSet();
   const pausedByPage = new WeakSet();
+  const watched = new WeakSet();
 
   function updateVideo(video) {
-    const visible = visibleVideos.has(video) && !document.hidden;
+    const visible = visibleVideos.has(video) && !document.hidden && video.isConnected;
     if (visible) {
-      if (!reducedMotion.matches && video.src && video.paused && !video.ended && !pausedByUser.has(video)) {
+      if (!reducedMotion.matches && (video.src || video.currentSrc) && video.paused && !pausedByUser.has(video)) {
         video.play().catch(() => {});
       }
     } else if (!video.paused) {
@@ -140,10 +143,19 @@ if (autoplayVideos.length) {
       else visibleVideos.delete(target);
       updateVideo(target);
     }
-  }, { threshold: 0.2 });
-  autoplayVideos.forEach((video) => {
+  }, { threshold: [0, 0.2] });
+
+  function watch(video) {
+    if (watched.has(video)) return;
+    watched.add(video);
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    // A synced group's followers take their playback from the group's first video (below), not from scrolling.
+    const group = video.closest('[data-sync-group]');
+    if (group && group.querySelector('video') !== video) return;
     video.addEventListener('pause', () => {
-      if (!pausedByPage.delete(video) && !video.ended) pausedByUser.add(video);
+      if (!pausedByPage.delete(video)) pausedByUser.add(video);
     });
     video.addEventListener('play', () => pausedByUser.delete(video));
     video.addEventListener('loadstart', () => {
@@ -151,8 +163,41 @@ if (autoplayVideos.length) {
       updateVideo(video);
     });
     observer.observe(video);
-  });
-  const updateVideos = () => autoplayVideos.forEach(updateVideo);
+  }
+
+  document.querySelectorAll('video').forEach(watch);
+  new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches('video')) watch(node);
+        node.querySelectorAll?.('video').forEach(watch);
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
+  const updateVideos = () => visibleVideos.forEach(updateVideo);
   reducedMotion.addEventListener('change', updateVideos);
   document.addEventListener('visibilitychange', updateVideos);
-}
+})();
+
+// Videos in a [data-sync-group] are views of one moment: the first leads, the rest follow its clock.
+document.querySelectorAll('[data-sync-group]').forEach((group) => {
+  const [lead, ...followers] = group.querySelectorAll('video');
+  if (!lead) return;
+  function align(video, force) {
+    if (video.readyState < 1) return;   // seeked again once its metadata arrives
+    if (force || Math.abs(video.currentTime - lead.currentTime) > 0.08) video.currentTime = lead.currentTime;
+  }
+  for (const video of followers) {
+    video.addEventListener('loadedmetadata', () => align(video, true));
+  }
+  lead.addEventListener('play', () => followers.forEach((video) => {
+    video.preload = 'auto';
+    align(video, true);
+    video.play().catch(() => {});
+  }));
+  lead.addEventListener('pause', () => followers.forEach((video) => video.pause()));
+  lead.addEventListener('seeked', () => followers.forEach((video) => align(video, true)));
+  lead.addEventListener('timeupdate', () => followers.forEach((video) => align(video, false)));
+});
