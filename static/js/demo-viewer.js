@@ -227,3 +227,21 @@ if (panel && location.protocol === 'file:') {
   const grasp = document.querySelector('.grasp-panel');
   if (grasp) observer.observe(grasp.closest('.research-card') || grasp);
 }
+
+// When the trajectory panel is absent (e.g. commented out), start the grasp panel on its own.
+async function setUpGraspOnly(gp) {
+  const { createDemoScene } = await import('./demo-scene.js?v=palette-hands');
+  const retarget = await import('./retarget-pane.js?v=tidy');
+  const demos = await readCatalog(gp.dataset.graspCatalog);
+  retarget.setUpGraspPanel(gp, demos, createDemoScene);
+}
+
+const graspOnly = !panel && location.protocol !== 'file:' && document.querySelector('.grasp-panel');
+if (graspOnly) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    setUpGraspOnly(graspOnly).catch(console.error);
+  }, { rootMargin: '300px' });
+  observer.observe(graspOnly.closest('.research-card') || graspOnly);
+}

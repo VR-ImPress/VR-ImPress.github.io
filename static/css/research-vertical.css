@@ -103,3 +103,14 @@ html.snap-page { scroll-snap-type:none; }
   .research-v .vr-views .is-real .stage-clip { max-width:60%; }
   .research-v .card-row,.research-v .composition-row { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Card rows with a caption under each video: heading, media and caption tracks. */
+.research-v .card-row.has-captions { grid-template-rows:auto auto auto; }
+.research-v .card-row.has-captions>.research-card { grid-row:span 3; }
+.research-v .card-row.has-captions>.research-card>figcaption { align-self:start; }
+@media(max-width:768px) {
+  .research-v .card-row.has-captions>.research-card { grid-row:auto; grid-template-rows:auto auto auto; }
+}
+/* A full-width card inside a captioned row, e.g. "Contact on the hand". */
+.research-v .card-row.has-captions>.research-card.is-wide { grid-column:1 / -1; margin-top:2rem; }
+@media(max-width:768px) { .research-v .card-row.has-captions>.research-card.is-wide { margin-top:0; } }

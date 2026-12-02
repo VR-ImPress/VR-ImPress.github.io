@@ -100,8 +100,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible { outline:3px soli
 .institution-logos a { position:relative; width:auto; height:var(--logo-height); overflow:hidden; flex:0 0 auto; }
 .institution-logos img { display:block; width:auto; height:var(--logo-height); max-width:none; }
 /* The Berkeley source contains white margins. Crop those margins in layout only. */
-.institution-logos a:has(.berkeley-logo) { width:calc(var(--logo-height) * 5.321905); }
-.institution-logos .berkeley-logo { position:absolute; width:calc(var(--logo-height) * 7.809524); height:calc(var(--logo-height) * 5); max-width:none; left:calc(var(--logo-height) * -1.24381); top:calc(var(--logo-height) * -1.980952); }
+/* Berkeley is drawn at 88% of the shared logo height so it sits lighter beside the others. */
+.institution-logos { --berkeley-height:calc(var(--logo-height) * .88); }
+.institution-logos a:has(.berkeley-logo) { width:calc(var(--berkeley-height) * 5.321905); }
+.institution-logos a:has(.berkeley-logo) { height:var(--berkeley-height); }
+.institution-logos .berkeley-logo { position:absolute; width:calc(var(--berkeley-height) * 7.809524); height:calc(var(--berkeley-height) * 5); max-width:none; left:calc(var(--berkeley-height) * -1.24381); top:calc(var(--berkeley-height) * -1.980952); }
 @media(max-width:768px) {
   :root { --logo-height:48px; }
   .publication-header .hero-body { padding:3rem 1.25rem; }
@@ -244,3 +247,9 @@ article.research-card { width:clamp(260px,var(--fig-h),460px); }
 /* One-line dataset summary under the "ImPress Dataset" heading. */
 .research-v .research-card>p.dataset-summary { margin:-.25rem 0 1rem; }
 .dataset-summary strong { color:var(--text-primary,#283c5b); }
+
+/* Forces Berkeley and Bosch onto a second affiliation line. */
+.affiliations { row-gap:0; }
+.affiliations span { padding:.15rem 0; }
+.affiliations .affiliation-break { flex-basis:100%; height:0; padding:0; }
+@media(max-width:600px) { .affiliations .affiliation-break { display:none; } }

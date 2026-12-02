@@ -17,8 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/impress.css?v=institution-wordmarks">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=flow-review">
+  <link rel="stylesheet" href="static/css/impress.css?v=berkeley-smaller">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=contact-in-row">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=task-preview">
   <link rel="stylesheet" href="static/css/proposals.css?v=tidy">
   <link rel="stylesheet" href="static/css/retargeting-videos.css">
@@ -27,7 +27,7 @@
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
-  <script defer src="static/js/demo-viewer.js?v=tidy"></script>
+  <script defer src="static/js/demo-viewer.js?v=grasp-standalone"></script>
   <script defer src="static/js/dataset-tasks.js?v=drag-scroll"></script>
   <script defer src="static/js/retargeting-videos.js"></script>
 </head>
@@ -60,6 +60,7 @@
     <span class="author-block"><a href="https://yueminm.github.io">Yuemin Mao</a><sup>1,4,*</sup></span>
     <span class="author-block"><a href="https://scholar.google.com/citations?hl=en&amp;user=vQqJhgEAAAAJ">Richard Xu</a><sup>1,2,*</sup></span>
     <span class="author-block"><a href="https://uksangyoo.github.io">Uksang Yoo</a><sup>1,3,*</sup></span>
+    <br class="author-break">
     <span class="author-block"><a href="https://openreview.net/profile?id=~Romina_Mir1">Romina Mir</a><sup>1,4</sup></span>
     <span class="author-block"><a href="https://kalieching.github.io">Kalie Ching</a><sup>1,4</sup></span>
     <span class="author-block"><a href="https://jonfranc.com">Jonathan Francis</a><sup>1,4</sup></span>
@@ -68,6 +69,7 @@
   <p class="equal-contribution">* Equal contribution</p>
   <div class="affiliations">
     <span><sup>1</sup> Carnegie Mellon University</span><span><sup>2</sup> University of Illinois at Urbana-Champaign</span>
+    <span class="affiliation-break" aria-hidden="true"></span>
     <span><sup>3</sup> University of California, Berkeley</span><span><sup>4</sup> Bosch Center for Artificial Intelligence</span>
   </div>
   <div class="institution-logos" aria-label="Affiliated institutions">
@@ -144,7 +146,7 @@
               <a href="static/images/composition/asset-sources.png"><img src="static/images/composition/asset-sources.png" width="967" height="509" alt="Sources of the 123 objects." loading="lazy"></a>
             </figure>
           </div> -->
-          <p class="v-subhead">How the demonstrations were collected</p>
+          <p class="v-subhead">How the dataset was collected</p>
           <figure class="research-card">
             <h3>VR Demo Collection</h3>
             <div class="vr-views" data-sync-group>
@@ -152,20 +154,23 @@
               <section class="vr-group is-sim" aria-label="Simulation"><h4 class="vr-group-label">Simulation</h4><div class="stage-clips"><figure class="stage-clip"><figcaption>What the operator does</figcaption><video class="stage-video" muted loop playsinline preload="none" width="514" height="720" poster="static/videos/stages/vr-sim-camera-view.jpg" src="static/videos/stages/vr-sim-camera-view.mp4" aria-label="The simulation replayed from the real camera's viewpoint"></video></figure><figure class="stage-clip"><figcaption>What the opeartor sees</figcaption><video class="stage-video" muted loop playsinline preload="none" width="720" height="720" poster="static/videos/stages/vr-headset-view.jpg" src="static/videos/stages/vr-headset-view.mp4" aria-label="What the operator sees"></video></figure></div></section>
             </div>
           </figure>
-          <div class="card-row">
+          <div class="card-row has-captions">
           <figure class="research-card">
             <h3>Hand control in simulation</h3>
             <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/hand-control.jpg" src="static/videos/stages/hand-control.mp4" aria-label="Tracked hand driving the simulated hand"></video></div>
+            <figcaption>The simulated hand follows the operator's tracked hand but stops at object surfaces. The gap between the two becomes grip force, so grasping needs no haptic feedback.</figcaption>
           </figure>
           <figure class="research-card">
             <h3>Recorded demo with contact pressure</h3>
             <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/recorded-contact.jpg" src="static/videos/stages/recorded-contact.mp4" aria-label="Recorded motion and contact pressure"></video></div>
+            <figcaption>Every simulation step records dense contact pressure, both hand-object and object-object.</figcaption>
           </figure>
-          </div>
-          <figure class="research-card">
+          <figure class="research-card is-wide">
             <h3>Contact on the hand</h3>
             <a href="static/images/composition/hand-contact.png"><img src="static/images/composition/hand-contact.png" width="1750" height="527" alt="Hand-object contact over all demonstrations, palm view, with the index fingertip enlarged." loading="lazy"></a>
+            <figcaption>Hand-object contact over all 7,100 demonstrations, summed over the per-category contact frequencies. Contact is recorded at 250&nbsp;Hz with 0.5&nbsp;mm resolution.</figcaption>
           </figure>
+          </div>
     </div>
     <span class="v-end" aria-hidden="true"></span>
   </div>
@@ -217,6 +222,7 @@
             <h3>Contact pressure-guided sampling</h3>
             <div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/guided-sampling.jpg" src="static/videos/stages/guided-sampling.mp4" aria-label="MPPI samples, one at a time"></video></div>
           </figure>
+          <!-- Interactive 3D: human demonstration and retargeted robot (hidden for now).
           <div class="research-card panel-card" id="demos">
             <h3 id="rt-trajectory-title">Interactive 3D: human demonstration and retargeted robot</h3>
             <div class="demo-panel" id="demo-panel" data-demo-catalog="static/demos/catalog.json?v=contact-timing">
@@ -259,6 +265,7 @@
               <noscript><p class="demo-help">Enable JavaScript to replay the 3D demos.</p></noscript>
             </div>
           </div>
+          -->
           <div class="research-card panel-card" id="retargeting-videos">
             <h3>Cross-embodiment retargeting videos</h3>
             <div class="retargeting-panel">
