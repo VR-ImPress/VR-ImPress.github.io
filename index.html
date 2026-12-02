@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/impress.css?v=berkeley-smaller">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=rl-flow">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=wide3">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=task-preview">
-  <link rel="stylesheet" href="static/css/proposals.css?v=all24">
+  <link rel="stylesheet" href="static/css/proposals.css?v=wide3">
   <link rel="stylesheet" href="static/css/retargeting-videos.css?v=feature">
   <script defer src="static/js/impress.js?v=vr-trio-2"></script>
-  <script defer src="static/js/research-vertical.js?v=single-stage-heading"></script>
+  <script defer src="static/js/research-vertical.js?v=rail"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
@@ -101,6 +101,13 @@
 </div></section>
 </div>
 <section class="research-v" id="research" aria-label="ImPress research pipeline">
+  <nav class="v-rail" aria-label="Research stages">
+    <ol>
+      <li><button type="button" data-stage="0" aria-controls="stage-1"><span class="stage-number" aria-hidden="true">01</span><span class="v-rail-title">Dataset &amp; Demo Collection</span><span class="v-rail-progress" aria-hidden="true"></span></button></li>
+      <li><button type="button" data-stage="1" aria-controls="stage-2"><span class="stage-number" aria-hidden="true">02</span><span class="v-rail-title">Retargeting</span><span class="v-rail-progress" aria-hidden="true"></span></button></li>
+      <li><button type="button" data-stage="2" aria-controls="stage-3"><span class="stage-number" aria-hidden="true">03</span><span class="v-rail-title">Policy training</span><span class="v-rail-progress" aria-hidden="true"></span></button></li>
+    </ol>
+  </nav>
   <h2 class="v-bar" style="--i:0"><button type="button" aria-controls="stage-1"><span class="stage-number" aria-hidden="true">01</span><span class="v-bar-title">Dataset & Demo Collection</span></button><span class="v-bar-progress" aria-hidden="true"></span></h2>
   <div class="v-body" id="stage-1" style="--i:0">
     <div class="v-cards">

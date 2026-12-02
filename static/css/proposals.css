@@ -74,3 +74,35 @@
 .st-axis span:first-child { transform:none; }
 .st-axis span.is-end { transform:translateX(-100%); }
 .st-key { margin-top:.35rem !important; }
+/* Wide screens: the panels use the width to stay within one window's height. Grasp panel: the two views, then the
+   proposals as a column beside them. Sampling panel: the two views with the timeline under them, and the caption,
+   key and rounds in a column beside them. */
+@media(min-width:1100px) {
+  .grasp-panel { display:grid; grid-template-columns:minmax(0,1fr) 330px; }
+  .grasp-panel>.demo-toolbar { grid-column:1 / -1; }
+  .grasp-panel>.demo-pair { align-self:stretch; }
+  .grasp-panel .demo-stage { height:auto; min-height:clamp(360px,calc(100vh - 330px),470px); }
+  .grasp-panel .pv-proposals { gap:3px; }
+  .grasp-panel .pv-proposal { min-height:0; }
+  .grasp-panel:not(.sampling-panel)>.demo-pair { grid-column:1; grid-row:2; }
+  .grasp-panel:not(.sampling-panel)>.pv-table { grid-column:2; grid-row:2; padding:.75rem .9rem; border-left:1px solid #e3e8ef; overflow:auto; }
+  .grasp-panel .pv-head { display:flex; flex-direction:column; gap:.25rem; padding:0 0 .6rem; font-size:.8rem; }
+  .grasp-panel .pv-head span:first-child { display:none; }
+  .grasp-panel .pv-head span::before { content:""; display:inline-block; width:18px; height:8px; margin-right:.45rem; border-radius:2px; vertical-align:middle; }
+  .grasp-panel .pv-head span:nth-child(2)::before { background:#88CCEE; }
+  .grasp-panel .pv-head span:nth-child(3)::before { background:#CC6677; }
+  .grasp-panel .pv-proposal { grid-template-columns:58px minmax(0,1fr) 38px; grid-template-rows:auto auto; row-gap:3px; padding:.3rem .55rem; line-height:1.15; font-size:.8rem; }
+  .grasp-panel .pv-proposal .pv-rank { grid-row:1 / span 2; }
+  .grasp-panel .pv-proposal .pv-bar,.grasp-panel .pv-proposal .pv-cover { height:9px; }
+  .grasp-panel .pv-proposal .pv-cover { grid-column:2; grid-row:2; }
+  .grasp-panel .pv-proposal .pv-num:last-child { grid-column:3; grid-row:2; }
+
+  .sampling-panel { grid-template-rows:auto auto auto minmax(0,1fr) auto; }
+  .sampling-panel>.demo-pair { grid-column:1; grid-row:2 / span 3; }
+  .sampling-panel>.sampling-bar { grid-column:2; grid-row:2; flex-direction:column; align-items:stretch; gap:.5rem; padding:.8rem .9rem 0; border-left:1px solid #e3e8ef; }
+  .sampling-panel>.sampling-bar .sampling-play { align-self:flex-start; }
+  .sampling-panel .sampling-caption { min-height:5.6em; font-size:.85rem; }
+  .sampling-panel>.sampling-key { grid-column:2; grid-row:3; margin:0; padding:.6rem .9rem 0; border-left:1px solid #e3e8ef; display:grid; grid-template-columns:1fr 1fr; gap:.35rem .75rem; font-size:.8rem; }
+  .sampling-panel>.sampling-steps { grid-column:2; grid-row:4; align-content:start; grid-template-columns:minmax(0,1fr); gap:.5rem; padding:.7rem .9rem .9rem; border-left:1px solid #e3e8ef; overflow:auto; }
+  .sampling-panel>.sampling-timeline { grid-column:1 / -1; grid-row:5; padding:.6rem 1rem .8rem; border-top:1px solid #e3e8ef; }
+}
