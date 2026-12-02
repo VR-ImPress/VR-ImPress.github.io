@@ -1,7 +1,7 @@
 """Run the frozen `mppi.run` (--mode mpc) unchanged, but dump the pressure-guided samples of its first pre-contact
 replans for the website, then exit.
 
-    DUMP_OUT=file.json [DUMP_REPLANS=3] [DUMP_MAX_REPLANS=24] python dump_sampling.py <mppi.run args>
+    DUMP_OUT=file.json [DUMP_REPLANS=3] [DUMP_MAX_REPLANS=24] [DUMP_PROBE=1] python dump_sampling.py <mppi.run args>
     (PYTHONPATH = parent of vr_retargeting)
 
 Hooks (no behaviour change): PartMPC.sample (each iteration's samples X and, per contact slot, each sample's source:
@@ -169,6 +169,16 @@ _orig_run = M.RecedingMPC.run
 
 
 def run(self):
+    if os.environ.get("DUMP_PROBE"):
+        # DUMP_PROBE=1: only say, per part and window, whether the sampler's own pressure prior (PartMPC._slot_prior)
+        # exists, then exit -- a cheap screen of which demos would show pressure draws
+        for k, c in self.live.items():
+            for wi in range(c.sm.nw):
+                pp = c._slot_prior(0, ("grasp", wi)) if c.mode == "pressure" else None
+                kc = int(c.sm.windows_info[wi]["kc"])
+                print(f"[probe] part {k} window {wi} close {kc / c.demo.rate:.2f}s mode {c.mode}: "
+                      f"{0 if pp is None else len(pp[1])} candidates", flush=True)
+        os._exit(0)
     res = _orig_run(self)
     b = best_fallback()
     if b and b[1]:
