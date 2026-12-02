@@ -125,3 +125,27 @@ Both hands were retargeted by the frozen configuration used for the paper's resu
 proposals at the first screening). `scripts/merge_screening.py` attaches the final screening from the run log
 (retiming re-screens the same grasps) and `scripts/export_retargeted_replay.py` exports the delivered replay.
 GPU physics is not bit-deterministic, so near-tied screening costs can swap between runs.
+
+## Grasp proposals panel (eight tasks, three end effectors)
+
+"Interactive 3D: grasp proposals" reads `static/demos/grasp/catalog.json`: the eight retargeting tasks, each with the same demo as its cross-embodiment video (handover 84, plate_into_dish_rack_fixed 16, espressomachine_lever_fixed 2, valve_wheel_turn_fixed 45, mixer_open 99, flip_mug_upright 93, automate_assembly_0p3mm_fixed 95, square_peg_socket_0p3mm_fixed 52), and the Robotiq 2F-140, Allegro and Sharpa. Per task: `<task>_ep<n>.glb` (tools/export-demo.py) and one `<task>_ep<n>_<hand>.json` per end effector; per end effector, `ee_<name>.json` (left-hand models for the left hand of two-handed tasks).
+
+How the data was made (on tsubaki, with the frozen `vr_manipulation_fsweep4` checkout the paper's p5 runs used):
+
+1. `scripts/dump_grasp_proposals.py` reruns `mppi.run` with the p5 job's arguments and stops after the first grasp screening (`DUMP_EXIT=1`): the eight proposals (body poses, pad targets, scores), the planner's object mesh with the human load, and the demo's clock. The proposal search reproduces the paper runs' proposals (identical scores) in most cases; the screening's closed-loop costs do not reproduce exactly.
+2. `scripts/web_grasp.py` turns a dump into the page's file: the grasped body (picked by where the window's contacts lie; the left hand of the mixer holds its base), its visual mesh at rest carrying the human load, the human's contact over the grasp window, and the screening. Where the paper run's log has a round with the same eight proposals, its final screening (costs and the selected grasp) is shown; otherwise the rerun's own (Handle Turning and Cube Handover, whose runs left no logs, and some others where the search differed slightly).
+3. `scripts/export_ee.py` writes the end effectors' visual meshes (collision meshes for the 2F-140, which has no others).
+4. `scripts/grasp_catalog.py COLOURS.json PALETTE.json` writes the catalog with each task's colours from `video_rendering/colours.json`.
+
+"Human pressure at the pads" is the proposer's own measure (the mean of the human's normalised, blurred load at the pads' targets), not the screening log's "human load covered", a per-copy contact check that is mostly 0.
+
+The panel renders in the supplementary video's look (`static/js/paper-look.js`): palette colours softened to 0.65 saturation as `supp_videos/prep.py` does, Khronos PBR Neutral, the three suns and world of `video_blender.py`, and the table as a shadow catcher that bounces light.
+
+## Pressure-guided sampling panel
+
+"Interactive 3D: pressure-guided sampling" (under the sampling video) uses the same catalog (`sampling` per task) and end-effector meshes. Per task and end effector, `<task>_ep<n>_<hand>_sampling.json` holds the first three pre-contact MPPI replans of the real MPC run (three iterations of 32 samples each): every sample's source (from the human pressure, from the elites, around the current mean; sample 0 is the current plan), its cost and its grasp as end-effector body poses.
+
+1. `scripts/dump_sampling.py` hooks `PartMPC.sample` and `PartMPC.cost` in the same frozen checkout and run arguments (`--mode mpc`) and exits after the captured replans. It prefers replans whose grasp slot has a pressure prior (the human's load at first touch near the grasp); a slot without one draws nothing from the pressure (the mixer's left hand on its base), so for two-handed tasks the hand that does is shown.
+2. `scripts/web_sampling.py` adds the grasped body's visual mesh at the window's close, shaded by that prior (the candidate regions and weights the pressure draws pick from).
+
+The left pane marks each sample by the centre of its fingertip links; the strip under the panes shows each iteration's mix of sources, which moves from the human's pressure to the elites as the controller gathers evidence (rho = 0.7 / (1 + n / 2), floored at 0.15).

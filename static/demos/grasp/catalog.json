@@ -1,0 +1,154 @@
+{
+ "demos": [
+  {
+   "id": "handover_ep84",
+   "title": "Cube Handover",
+   "model": "handover_ep84.glb?v=3",
+   "objectNode": "Object",
+   "colours": {
+    "Object": "#FE4BA5"
+   },
+   "retargeted": {
+    "gripper": "handover_ep84_gripper.json?v=3",
+    "allegro": "handover_ep84_allegro.json?v=3",
+    "sharpa": "handover_ep84_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "handover_ep84_gripper_sampling.json?v=2",
+    "allegro": "handover_ep84_allegro_sampling.json?v=2",
+    "sharpa": "handover_ep84_sharpa_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "plate_into_dish_rack_fixed_ep16",
+   "title": "Dish Racking",
+   "model": "plate_into_dish_rack_fixed_ep16.glb?v=3",
+   "objectNode": "Object",
+   "colours": {
+    "Object": "#FE4BA5",
+    "Prop_rack": "#9FA5AC",
+    "Prop_stand": "#9FA5AC"
+   },
+   "retargeted": {
+    "gripper": "plate_into_dish_rack_fixed_ep16_gripper.json?v=3",
+    "allegro": "plate_into_dish_rack_fixed_ep16_allegro.json?v=3",
+    "sharpa": "plate_into_dish_rack_fixed_ep16_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "plate_into_dish_rack_fixed_ep16_gripper_sampling.json?v=2",
+    "allegro": "plate_into_dish_rack_fixed_ep16_allegro_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "espressomachine_lever_fixed_ep2",
+   "title": "Handle Turning",
+   "model": "espressomachine_lever_fixed_ep2.glb?v=3",
+   "objectNode": "top",
+   "colours": {
+    "bottom": "#9FA5AC",
+    "top": "#FE4BA5"
+   },
+   "retargeted": {
+    "gripper": "espressomachine_lever_fixed_ep2_gripper.json?v=3",
+    "allegro": "espressomachine_lever_fixed_ep2_allegro.json?v=3",
+    "sharpa": "espressomachine_lever_fixed_ep2_sharpa.json?v=3"
+   }
+  },
+  {
+   "id": "valve_wheel_turn_fixed_ep45",
+   "title": "Handwheel Rotation",
+   "model": "valve_wheel_turn_fixed_ep45.glb?v=3",
+   "objectNode": "wheel",
+   "colours": {
+    "valve_body": "#9FA5AC",
+    "wheel": "#FE4BA5"
+   },
+   "retargeted": {
+    "gripper": "valve_wheel_turn_fixed_ep45_gripper.json?v=3",
+    "allegro": "valve_wheel_turn_fixed_ep45_allegro.json?v=3",
+    "sharpa": "valve_wheel_turn_fixed_ep45_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "valve_wheel_turn_fixed_ep45_gripper_sampling.json?v=2",
+    "allegro": "valve_wheel_turn_fixed_ep45_allegro_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "mixer_open_ep99",
+   "title": "Mixer Opening",
+   "model": "mixer_open_ep99.glb?v=3",
+   "objectNode": "top",
+   "colours": {
+    "bottom": "#D9C80A",
+    "top": "#FE4BA5"
+   },
+   "retargeted": {
+    "gripper": "mixer_open_ep99_gripper.json?v=3",
+    "allegro": "mixer_open_ep99_allegro.json?v=3",
+    "sharpa": "mixer_open_ep99_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "mixer_open_ep99_gripper_sampling.json?v=2",
+    "sharpa": "mixer_open_ep99_sharpa_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "flip_mug_upright_ep93",
+   "title": "Mug Flipping",
+   "model": "flip_mug_upright_ep93.glb?v=3",
+   "objectNode": "Object",
+   "colours": {
+    "Object": "#FE4BA5"
+   },
+   "retargeted": {
+    "gripper": "flip_mug_upright_ep93_gripper.json?v=3",
+    "allegro": "flip_mug_upright_ep93_allegro.json?v=3",
+    "sharpa": "flip_mug_upright_ep93_sharpa.json?v=3"
+   },
+   "sampling": {
+    "sharpa": "flip_mug_upright_ep93_sharpa_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "automate_assembly_0p3mm_fixed_ep95",
+   "title": "Precision Peg Insertion",
+   "model": "automate_assembly_0p3mm_fixed_ep95.glb?v=3",
+   "objectNode": "Object",
+   "colours": {
+    "Object": "#FE4BA5",
+    "Prop_socket": "#9FA5AC",
+    "Prop_stand": "#9FA5AC"
+   },
+   "retargeted": {
+    "gripper": "automate_assembly_0p3mm_fixed_ep95_gripper.json?v=3",
+    "allegro": "automate_assembly_0p3mm_fixed_ep95_allegro.json?v=3",
+    "sharpa": "automate_assembly_0p3mm_fixed_ep95_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "automate_assembly_0p3mm_fixed_ep95_gripper_sampling.json?v=2",
+    "allegro": "automate_assembly_0p3mm_fixed_ep95_allegro_sampling.json?v=2",
+    "sharpa": "automate_assembly_0p3mm_fixed_ep95_sharpa_sampling.json?v=2"
+   }
+  },
+  {
+   "id": "square_peg_socket_0p3mm_fixed_ep52",
+   "title": "Square Peg Insertion",
+   "model": "square_peg_socket_0p3mm_fixed_ep52.glb?v=3",
+   "objectNode": "Object",
+   "colours": {
+    "Object": "#FE4BA5",
+    "Prop_socket": "#9FA5AC"
+   },
+   "retargeted": {
+    "gripper": "square_peg_socket_0p3mm_fixed_ep52_gripper.json?v=3",
+    "allegro": "square_peg_socket_0p3mm_fixed_ep52_allegro.json?v=3",
+    "sharpa": "square_peg_socket_0p3mm_fixed_ep52_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "square_peg_socket_0p3mm_fixed_ep52_gripper_sampling.json?v=2",
+    "allegro": "square_peg_socket_0p3mm_fixed_ep52_allegro_sampling.json?v=2",
+    "sharpa": "square_peg_socket_0p3mm_fixed_ep52_sharpa_sampling.json?v=2"
+   }
+  }
+ ]
+}

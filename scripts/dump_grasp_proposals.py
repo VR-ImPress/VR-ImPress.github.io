@@ -118,7 +118,10 @@ def dump(self):
            "object": {"v": np.round(V, 5).ravel().tolist(), "f": F.ravel().tolist(), "load": np.round(load, 3).tolist()},
            "areas": [{"share": float(A.share), "c": r(T.apply(pr.obj_pose, A.centroid[None])[0])} for A in areas],
            "shapes": shapes, "proposals": props, "others": others,
-           "ranked": [[int(i), float(v)] for i, v in sl["ranked"]]}
+           "ranked": [[int(i), float(v)] for i, v in sl["ranked"]],
+           # the demo's clock: recording row per demo frame (dwell-warped) and the contact windows, in demo frames
+           "demo_frames": np.asarray(demo.frames).astype(int).tolist(), "windows": [[int(a), int(b)] for a, b in demo.windows],
+           "rate": float(demo.rate)}
     with open(OUT, "w") as fh:
         json.dump(res, fh, separators=(",", ":"))
     print(f"[hook] dumped {len(props)} proposals ({len(allc)} candidates), choice {sl['choice']} -> {OUT}", flush=True)

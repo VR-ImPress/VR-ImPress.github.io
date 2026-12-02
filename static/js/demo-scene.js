@@ -95,6 +95,7 @@ export function createDemoScene(canvas) {
   reducedMotion.addEventListener('change', updateOrbit);
 
   return {
+    renderer,
     scene,
     camera,
     orbit,

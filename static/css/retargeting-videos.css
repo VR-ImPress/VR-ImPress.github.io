@@ -53,3 +53,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Retargeting presented like the dataset: a headline card at the top of stage 02 (see #dataset-viewer). */
+#retargeting-videos.dataset-feature {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid #d4e2ff;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f3f7ff 0, white 14rem);
+}
+#retargeting-videos.dataset-feature .retargeting-panel { border-color: #e3eaf3; border-radius: 12px; background: white; padding-top: 0.25rem; }
+@media (max-width: 600px) {
+  #retargeting-videos.dataset-feature { padding: 1.1rem 0.9rem 1rem; }
+}

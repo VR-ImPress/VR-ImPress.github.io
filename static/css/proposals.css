@@ -32,3 +32,44 @@
 .grasp-panel .demo-toolbar .demo-select { margin-right:auto; }
 @media(max-width:760px) { .rt-trajectory.has-robot .demo-pair,.grasp-panel .demo-pair { grid-template-columns:1fr; } }
 .rt-head:has(> .pv-segment[hidden]) { display:none; }
+/* The paper look (the supplementary video's renders): white stages; the canvas clears to white itself. */
+.grasp-panel[data-look=paper] .demo-stage { background:#fff; }
+.grasp-panel[data-look=paper] .demo-pair { background:#e3e8ef; }
+/* Pressure-guided sampling: the source key and the replan / iteration strip (stacked share of each source). */
+.sampling-panel .sampling-key { padding:0 1rem; }
+.sampling-panel .sampling-key .k-dot { background:var(--c); box-shadow:none; }
+.sampling-bar { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem 0; }
+.sampling-play { flex:none; min-width:4.5rem; padding:.35rem .8rem; border:1px solid #c8d9f7; border-radius:8px; background:white; font:inherit; font-size:.85rem; font-weight:600; color:#283c5b; cursor:pointer; }
+.sampling-play[aria-pressed=false] { background:#edf3ff; box-shadow:inset 0 -3px 0 #72A3FE; }
+.sampling-caption { margin:0; font-size:.9rem; line-height:1.4; color:#283c5b; }
+.sampling-caption b { font-weight:600; color:var(--c); }
+.sampling-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.6rem; padding:.6rem 1rem 1rem; }
+.sampling-group { display:flex; flex-direction:column; gap:.3rem; }
+.sampling-group-label { font-size:.78rem; font-weight:600; color:var(--text-secondary,#5a6b85); }
+.sampling-group-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem; }
+.sampling-step { display:flex; flex-direction:column; gap:.3rem; padding:.35rem .4rem; border:1px solid #d8e2f2; border-radius:8px; background:white; font:inherit; font-size:.78rem; color:#283c5b; cursor:pointer; }
+.sampling-step[aria-pressed=true] { border-color:#72A3FE; box-shadow:inset 0 -3px 0 #72A3FE; font-weight:600; }
+.sampling-step .ss-bar { display:flex; height:10px; border-radius:3px; overflow:hidden; background:#eef1f5; }
+.sampling-step .ss-bar i { display:block; width:var(--w); background:var(--c); }
+.sampling-cloud-canvas { display:block; width:100%; height:100%; cursor:grab; }
+.sampling-cloud-canvas:active { cursor:grabbing; }
+.grasp-panel .demo-pair>.demo-stage { min-width:0; }
+.sampling-caption .sampling-mode { color:var(--text-secondary,#5a6b85); }
+/* The MPC timeline in the sampling panel (as the MPPI video's): demo time left to right. */
+.sampling-timeline { padding:.75rem 1rem 0; }
+.st-track { position:relative; height:30px; border-radius:6px; background:#f1f4f8; overflow:hidden; }
+.st-track>* { position:absolute; }
+.st-window { top:0; bottom:0; background:#B4CFFE; }
+.st-tick { top:0; bottom:0; width:1px; background:rgba(108,114,120,.45); }
+.st-plan { top:9px; height:12px; background:rgba(114,163,254,.9); border-radius:2px; }
+.st-exec { top:9px; height:12px; background:#1B4290; border-radius:2px 0 0 2px; }
+.st-now { top:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%; background:#1B4290; box-shadow:0 0 0 2px white; }
+.st-replan { top:0; bottom:0; width:14px; margin-left:-7px; padding:0; border:0; background:transparent; cursor:pointer; }
+.st-replan::after { content:""; position:absolute; left:6px; top:2px; bottom:2px; width:2px; background:#283c5b; border-radius:1px; opacity:.55; }
+.st-replan[aria-pressed=true]::after { opacity:1; }
+.st-close { top:0; bottom:0; width:2px; margin-left:-1px; background:#CC272E; }
+.st-axis { position:relative; height:1.1rem; font-size:.72rem; color:var(--text-secondary,#5a6b85); }
+.st-axis span { position:absolute; transform:translateX(-50%); top:2px; white-space:nowrap; }
+.st-axis span:first-child { transform:none; }
+.st-axis span.is-end { transform:translateX(-100%); }
+.st-key { margin-top:.35rem !important; }

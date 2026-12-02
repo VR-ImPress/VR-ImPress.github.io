@@ -9,7 +9,7 @@
   const baseline = section.querySelector('.retargeting-baseline');
   const baselines = section.querySelector('[data-baselines]');
   const robots = [
-    ['2F140', 'Robotiq 2F-140'],
+    ['2F140', 'Robotiq'],
     ['allegro', 'Allegro'],
     ['sharpa', 'Sharpa'],
   ];
@@ -25,8 +25,8 @@
     video.controls = true;
     video.playsInline = true;
     video.preload = 'none';
-    video.poster = `${stem}.jpg`;
-    video.src = `${stem}.mp4`;
+    video.poster = `${stem}.jpg?v=trimmed`;
+    video.src = `${stem}.mp4?v=trimmed`;
     video.setAttribute('aria-label', `${task.selectedOptions[0].text} — ${label}${method}`);
     figure.append(caption, video);
     return figure;

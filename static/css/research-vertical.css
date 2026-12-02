@@ -114,3 +114,25 @@ html.snap-page { scroll-snap-type:none; }
 /* A full-width card inside a captioned row, e.g. "Contact on the hand". */
 .research-v .card-row.has-captions>.research-card.is-wide { grid-column:1 / -1; margin-top:2rem; }
 @media(max-width:768px) { .research-v .card-row.has-captions>.research-card.is-wide { margin-top:0; } }
+
+/* Policy learning: the headline card (as the dataset's) and the training steps in a row above the fine-tuning clips. */
+#policy-feature.dataset-feature { padding:1.5rem 1.5rem 1.25rem; border:1px solid #d4e2ff; border-radius:16px; background:linear-gradient(180deg,#f3f7ff 0,white 14rem); }
+#policy-feature .dataset-browser-title .speed-badge { font-size:.75rem; vertical-align:middle; }
+.research-v .training-flow.is-row { flex-direction:row; margin:0 0 .9rem; }
+.research-v .training-flow.is-row li { flex:1 1 0; min-width:0; }
+@media(max-width:600px) { #policy-feature.dataset-feature { padding:1.1rem .9rem 1rem; } .research-v .training-flow.is-row { flex-direction:column; } }
+
+/* Policy learning, as slide 20: the behavior cloning prior, then RL fine-tuning with either reward (the two side by
+   side in one box), then the fine-tuned policy. */
+#policy-feature .dataset-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.research-v .rl-flow { display:grid; grid-template-columns:minmax(0,1fr) 1.25rem minmax(0,1fr) 1.25rem minmax(0,1fr); align-items:center; gap:.4rem; width:100%; }
+.research-v .rl-col .stage-clip { margin:0; }
+.research-v .rl-rewards { display:flex; flex-direction:column; gap:.6rem; padding:.6rem; border:1px solid #c8d9f7; border-radius:12px; background:#f6f9ff; }
+.research-v .rl-arrow { position:relative; height:2px; background:#8a9097; }
+.research-v .rl-arrow::after { content:""; position:absolute; right:-1px; top:-4px; border:5px solid transparent; border-left:7px solid #8a9097; border-right:0; }
+@media(max-width:760px) {
+  #policy-feature .dataset-stats { grid-template-columns:minmax(0,1fr); }
+  .research-v .rl-flow { grid-template-columns:minmax(0,1fr); }
+  .research-v .rl-arrow { width:2px; height:1.1rem; justify-self:center; }
+  .research-v .rl-arrow::after { right:-4px; top:auto; bottom:-1px; border:5px solid transparent; border-top:7px solid #8a9097; border-bottom:0; }
+}

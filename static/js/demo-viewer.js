@@ -19,10 +19,10 @@ async function readCatalog(path) {
 }
 
 async function setUpDemos(panel) {
-  const { createDemoScene } = await import('./demo-scene.js?v=palette-hands');
+  const { createDemoScene } = await import('./demo-scene.js?v=paper');
   const canvas = panel.querySelector('.demo-canvas');
   const viewer = createDemoScene(canvas);
-  const retarget = await import('./retarget-pane.js?v=tidy');
+  const retarget = await import('./retarget-pane.js?v=robotiq');
   const robot = panel.querySelector('.robot-stage') ? retarget.createTrajectory(panel, viewer) : null;
   const select = panel.querySelector('#demo-select');
   const play = panel.querySelector('#demo-play');
@@ -192,7 +192,7 @@ async function setUpDemos(panel) {
     }
   }));
   if (!demos.size) showStatus('The demo catalog could not load. Reload the page to try again.');
-  const graspPanel = document.querySelector('.grasp-panel');
+  const graspPanel = document.querySelector('.grasp-panel:not(.sampling-panel)');
   if (graspPanel) retarget.setUpGraspPanel(graspPanel, [...demos.values()], createDemoScene);
 }
 
@@ -224,19 +224,19 @@ if (panel && location.protocol === 'file:') {
     });
   }, { rootMargin: '300px' });
   observer.observe(panel);
-  const grasp = document.querySelector('.grasp-panel');
+  const grasp = document.querySelector('.grasp-panel:not(.sampling-panel)');
   if (grasp) observer.observe(grasp.closest('.research-card') || grasp);
 }
 
 // When the trajectory panel is absent (e.g. commented out), start the grasp panel on its own.
 async function setUpGraspOnly(gp) {
-  const { createDemoScene } = await import('./demo-scene.js?v=palette-hands');
-  const retarget = await import('./retarget-pane.js?v=tidy');
+  const { createDemoScene } = await import('./demo-scene.js?v=paper');
+  const retarget = await import('./retarget-pane.js?v=robotiq');
   const demos = await readCatalog(gp.dataset.graspCatalog);
   retarget.setUpGraspPanel(gp, demos, createDemoScene);
 }
 
-const graspOnly = !panel && location.protocol !== 'file:' && document.querySelector('.grasp-panel');
+const graspOnly = !panel && location.protocol !== 'file:' && document.querySelector('.grasp-panel:not(.sampling-panel)');
 if (graspOnly) {
   const observer = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -244,4 +244,22 @@ if (graspOnly) {
     setUpGraspOnly(graspOnly).catch(console.error);
   }, { rootMargin: '300px' });
   observer.observe(graspOnly.closest('.research-card') || graspOnly);
+}
+
+// The pressure-guided sampling panel: the same catalog, entries with `sampling` files.
+async function setUpSampling(sp) {
+  const { createDemoScene } = await import('./demo-scene.js?v=paper');
+  const retarget = await import('./retarget-pane.js?v=robotiq');
+  const demos = await readCatalog(sp.dataset.samplingCatalog);
+  retarget.setUpSamplingPanel(sp, demos, createDemoScene);
+}
+
+const samplingPanel = location.protocol !== 'file:' && document.querySelector('.sampling-panel');
+if (samplingPanel) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    setUpSampling(samplingPanel).catch(console.error);
+  }, { rootMargin: '300px' });
+  observer.observe(samplingPanel.closest('.research-card') || samplingPanel);
 }
