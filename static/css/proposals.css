@@ -55,6 +55,7 @@
 .sampling-cloud-canvas:active { cursor:grabbing; }
 .grasp-panel .demo-pair>.demo-stage { min-width:0; }
 .sampling-caption .sampling-mode { color:var(--text-secondary,#5a6b85); }
+.sampling-caption .sampling-note { display:block; margin-top:.2rem; color:var(--text-secondary,#5a6b85); font-style:italic; }
 /* The MPC timeline in the sampling panel (as the MPPI video's): demo time left to right. */
 .sampling-timeline { padding:.75rem 1rem 0; }
 .st-track { position:relative; height:30px; border-radius:6px; background:#f1f4f8; overflow:hidden; }

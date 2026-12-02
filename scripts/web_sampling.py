@@ -160,7 +160,7 @@ out = {
                  "horizon_s": round(max(2, round(d["horizon_s"] * d["rate"])) / d["rate"], 4),
                  "close_s": round(kc / d["rate"], 3)},
     "object": {"v": r(Vc.ravel(), 4), "f": Fc.ravel().tolist(), "load": r(load, 2)},
-    "replans": [{"t0_s": round(rp["t0_s"], 3), "iters": [
+    "replans": [{"t0_s": round(rp["t0_s"], 3), "prior": rp.get("prior") is not None, "iters": [
         {"rho": round(it["rho"], 3), "samples": [
             {"src": s["src"], "J": None if s["J"] is None else round(s["J"], 4), "ok": s["ok"],
              "body_pose": s["body_pose"]} for s in it["samples"]]} for it in rp["iters"]]} for rp in d["replans"]],

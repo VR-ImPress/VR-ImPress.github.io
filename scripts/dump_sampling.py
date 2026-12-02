@@ -163,6 +163,21 @@ def cost(self, X, out, t0, Tn):
 M.PartMPC.sample = sample
 M.PartMPC.cost = cost
 
+# mppi.run ends with app.close(), which exits the process before the `finally` below: a demo that ends before
+# DUMP_REPLANS prior replans are seen is saved when the receding-horizon run returns (1-2 prior replans, else plain).
+_orig_run = M.RecedingMPC.run
+
+
+def run(self):
+    res = _orig_run(self)
+    b = best_fallback()
+    if b and b[1]:
+        dump_and_exit(b[0], b[1][:NREP])
+    return res
+
+
+M.RecedingMPC.run = run
+
 sys.argv = ["vr_retargeting.mppi.run"] + sys.argv[1:]
 try:
     runpy.run_module("vr_retargeting.mppi.run", run_name="__main__", alter_sys=True)

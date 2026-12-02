@@ -39,13 +39,10 @@ for title, task, ep, body in TASKS:
         continue
     entry = {"id": stem, "title": title, "model": f"{stem}.glb?v=3", "objectNode": body,
              "colours": {k: hexof(v) for k, v in colours.get(task, {}).items()}, "retargeted": hands}
-    # the pressure-guided sampling panel's files (web_sampling.py), where they exist
-    # only runs whose captured replans drew from the human's pressure: where no hand had a pressure prior near its grasp
-    # (shading "touch"), the sampler drew nothing from the pressure and the panel would show no pressure samples
-    def guided(h):
-        f = OUT / f"{stem}_{h}_sampling.json"
-        return f.exists() and json.load(open(f)).get("shading") == "prior"
-    samp = {h: f"{stem}_{h}_sampling.json?v=2" for h in HANDS if guided(h)}
+    # the pressure-guided sampling panel's files (web_sampling.py), for every end effector that has one. Where no captured
+    # replan had a pressure prior near the grasp (shading "touch"), the sampler drew nothing from the pressure: the panel
+    # shades the human's contact instead and says so.
+    samp = {h: f"{stem}_{h}_sampling.json?v=3" for h in HANDS if (OUT / f"{stem}_{h}_sampling.json").exists()}
     if samp:
         entry["sampling"] = samp
     demos.append(entry)

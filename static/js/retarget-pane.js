@@ -401,7 +401,7 @@ function fetchSampling(url) {
       const d = await r.json();
       d.shapes = (await fetchShapes(new URL(d.ee_shapes, url).href));
       d.steps = [];
-      d.replans.forEach((rp, ri) => rp.iters.forEach((it, ii) => d.steps.push({ ri, ii, t0: rp.t0_s, n: rp.iters.length, ...it })));
+      d.replans.forEach((rp, ri) => rp.iters.forEach((it, ii) => d.steps.push({ ri, ii, t0: rp.t0_s, n: rp.iters.length, prior: rp.prior !== false, ...it })));
       return d;
     });
   }
@@ -572,7 +572,9 @@ export function setUpSamplingPanel(sp, demos, createDemoScene) {
     const plan2 = new THREE.Group();
     plan2.name = 'plan';
     view.world.add(om2, sampleGroup, plan2);
-    cloudLabel.textContent = `Where the samples touch · human pressure at first touch (${d.touch[0].toFixed(2)}–${d.touch[1].toFixed(2)} s)`;
+    const when = d.touch[1] - d.touch[0] < 0.005 ? `at ${d.touch[0].toFixed(2)} s`
+      : `${d.touch[0].toFixed(2)}–${d.touch[1].toFixed(2)} s`;
+    cloudLabel.textContent = `Where the samples touch · human ${d.shading === 'touch' ? 'contact' : 'pressure'} at first touch (${when})`;
     buildStrip();
     buildTimeline();
     step = 0; autoStep = true;
@@ -698,7 +700,9 @@ export function setUpSamplingPanel(sp, demos, createDemoScene) {
     const part = (k, text) => `<b style="--c:${SOURCES[k].hex}">${c[k]} ${text}</b>`;
     caption.innerHTML = `Replan at ${s.t0.toFixed(2)} s, round ${s.ii + 1} of ${s.n}: `
       + `${part(1, 'from the human pressure')}, ${part(2, 'from the elites')}, ${part(0, 'around the current mean')}`
-      + ` <span class="sampling-mode">${autoStep ? '· playing every round' : '· this round only'}</span>`;
+      + ` <span class="sampling-mode">${autoStep ? '· playing every round' : '· this round only'}</span>`
+      + (c[1] === 0 && data.shading === 'touch' ? ' <span class="sampling-note">The human pressed away from this grasp, so the sampler '
+        + 'draws nothing from the pressure here: only around the plan and from the elites.</span>' : '');
     drawSample();
   }
 

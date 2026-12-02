@@ -14,9 +14,9 @@
     "sharpa": "handover_ep84_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "handover_ep84_gripper_sampling.json?v=2",
-    "allegro": "handover_ep84_allegro_sampling.json?v=2",
-    "sharpa": "handover_ep84_sharpa_sampling.json?v=2"
+    "gripper": "handover_ep84_gripper_sampling.json?v=3",
+    "allegro": "handover_ep84_allegro_sampling.json?v=3",
+    "sharpa": "handover_ep84_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -35,8 +35,9 @@
     "sharpa": "plate_into_dish_rack_fixed_ep16_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "plate_into_dish_rack_fixed_ep16_gripper_sampling.json?v=2",
-    "allegro": "plate_into_dish_rack_fixed_ep16_allegro_sampling.json?v=2"
+    "gripper": "plate_into_dish_rack_fixed_ep16_gripper_sampling.json?v=3",
+    "allegro": "plate_into_dish_rack_fixed_ep16_allegro_sampling.json?v=3",
+    "sharpa": "plate_into_dish_rack_fixed_ep16_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -52,6 +53,11 @@
     "gripper": "espressomachine_lever_fixed_ep2_gripper.json?v=3",
     "allegro": "espressomachine_lever_fixed_ep2_allegro.json?v=3",
     "sharpa": "espressomachine_lever_fixed_ep2_sharpa.json?v=3"
+   },
+   "sampling": {
+    "gripper": "espressomachine_lever_fixed_ep2_gripper_sampling.json?v=3",
+    "allegro": "espressomachine_lever_fixed_ep2_allegro_sampling.json?v=3",
+    "sharpa": "espressomachine_lever_fixed_ep2_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -69,8 +75,9 @@
     "sharpa": "valve_wheel_turn_fixed_ep45_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "valve_wheel_turn_fixed_ep45_gripper_sampling.json?v=2",
-    "allegro": "valve_wheel_turn_fixed_ep45_allegro_sampling.json?v=2"
+    "gripper": "valve_wheel_turn_fixed_ep45_gripper_sampling.json?v=3",
+    "allegro": "valve_wheel_turn_fixed_ep45_allegro_sampling.json?v=3",
+    "sharpa": "valve_wheel_turn_fixed_ep45_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -88,8 +95,9 @@
     "sharpa": "mixer_open_ep99_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "mixer_open_ep99_gripper_sampling.json?v=2",
-    "sharpa": "mixer_open_ep99_sharpa_sampling.json?v=2"
+    "gripper": "mixer_open_ep99_gripper_sampling.json?v=3",
+    "allegro": "mixer_open_ep99_allegro_sampling.json?v=3",
+    "sharpa": "mixer_open_ep99_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -106,7 +114,9 @@
     "sharpa": "flip_mug_upright_ep93_sharpa.json?v=3"
    },
    "sampling": {
-    "sharpa": "flip_mug_upright_ep93_sharpa_sampling.json?v=2"
+    "gripper": "flip_mug_upright_ep93_gripper_sampling.json?v=3",
+    "allegro": "flip_mug_upright_ep93_allegro_sampling.json?v=3",
+    "sharpa": "flip_mug_upright_ep93_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -125,9 +135,9 @@
     "sharpa": "automate_assembly_0p3mm_fixed_ep95_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "automate_assembly_0p3mm_fixed_ep95_gripper_sampling.json?v=2",
-    "allegro": "automate_assembly_0p3mm_fixed_ep95_allegro_sampling.json?v=2",
-    "sharpa": "automate_assembly_0p3mm_fixed_ep95_sharpa_sampling.json?v=2"
+    "gripper": "automate_assembly_0p3mm_fixed_ep95_gripper_sampling.json?v=3",
+    "allegro": "automate_assembly_0p3mm_fixed_ep95_allegro_sampling.json?v=3",
+    "sharpa": "automate_assembly_0p3mm_fixed_ep95_sharpa_sampling.json?v=3"
    }
   },
   {
@@ -145,9 +155,9 @@
     "sharpa": "square_peg_socket_0p3mm_fixed_ep52_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "square_peg_socket_0p3mm_fixed_ep52_gripper_sampling.json?v=2",
-    "allegro": "square_peg_socket_0p3mm_fixed_ep52_allegro_sampling.json?v=2",
-    "sharpa": "square_peg_socket_0p3mm_fixed_ep52_sharpa_sampling.json?v=2"
+    "gripper": "square_peg_socket_0p3mm_fixed_ep52_gripper_sampling.json?v=3",
+    "allegro": "square_peg_socket_0p3mm_fixed_ep52_allegro_sampling.json?v=3",
+    "sharpa": "square_peg_socket_0p3mm_fixed_ep52_sharpa_sampling.json?v=3"
    }
   }
  ]
