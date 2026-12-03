@@ -7,7 +7,7 @@ async function readCatalog(path) {
 
   return demos.filter((demo) => demo && typeof demo.id === 'string' &&
     typeof demo.title === 'string' && typeof demo.model === 'string').map((demo) => {
-    const assets = { model: demo.model, contacts: demo.contacts };
+    const assets = { model: demo.model, contacts: demo.contacts, samplingModel: demo.samplingModel };
     for (const [key, path] of Object.entries(assets)) {
       if (!path) continue;
       const asset = new URL(path, url);
@@ -22,7 +22,7 @@ async function setUpDemos(panel) {
   const { createDemoScene } = await import('./demo-scene.js?v=paper');
   const canvas = panel.querySelector('.demo-canvas');
   const viewer = createDemoScene(canvas);
-  const retarget = await import('./retarget-pane.js?v=all24b');
+  const retarget = await import('./retarget-pane.js?v=label');
   const robot = panel.querySelector('.robot-stage') ? retarget.createTrajectory(panel, viewer) : null;
   const select = panel.querySelector('#demo-select');
   const play = panel.querySelector('#demo-play');
@@ -231,7 +231,7 @@ if (panel && location.protocol === 'file:') {
 // When the trajectory panel is absent (e.g. commented out), start the grasp panel on its own.
 async function setUpGraspOnly(gp) {
   const { createDemoScene } = await import('./demo-scene.js?v=paper');
-  const retarget = await import('./retarget-pane.js?v=all24b');
+  const retarget = await import('./retarget-pane.js?v=label');
   const demos = await readCatalog(gp.dataset.graspCatalog);
   retarget.setUpGraspPanel(gp, demos, createDemoScene);
 }
@@ -249,7 +249,7 @@ if (graspOnly) {
 // The pressure-guided sampling panel: the same catalog, entries with `sampling` files.
 async function setUpSampling(sp) {
   const { createDemoScene } = await import('./demo-scene.js?v=paper');
-  const retarget = await import('./retarget-pane.js?v=all24b');
+  const retarget = await import('./retarget-pane.js?v=label');
   const demos = await readCatalog(sp.dataset.samplingCatalog);
   retarget.setUpSamplingPanel(sp, demos, createDemoScene);
 }

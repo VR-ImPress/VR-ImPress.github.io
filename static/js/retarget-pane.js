@@ -529,14 +529,17 @@ export function setUpSamplingPanel(sp, demos, createDemoScene) {
     data = null;
     show('Loading the samples…');
     cloud.clear();
-    const asset = await cloud.load(d.model);
+    // a task's sampling runs may come from another demo than its grasp proposals (one whose pressure the sampler
+    // draws from for every robot): that demo's scene, where the catalog names one
+    const model = d.samplingModel || d.model;
+    const asset = await cloud.load(model);
     if (my !== token) { cloud.dispose(asset.scene); return; }
     styleBodies(asset.scene, d.colours);
     asset.scene.traverse((n) => { if (n.isSkinnedMesh) n.visible = false; });     // no human here: the samples
     cloud.setModel(asset.scene, asset.animations[0]);
     cloud.setTime(0);
     cloudModel = asset.scene;
-    await view.loadScene(d.model, d.objectNode, d.colours || {});
+    await view.loadScene(model, d.objectNode, d.colours || {});
     if (my !== token) return;
     const hands = Object.keys(d.sampling);
     await loadHand(hands.includes(hand) ? hand : hands[0], true);
@@ -574,7 +577,7 @@ export function setUpSamplingPanel(sp, demos, createDemoScene) {
     view.world.add(om2, sampleGroup, plan2);
     const when = d.touch[1] - d.touch[0] < 0.005 ? `at ${d.touch[0].toFixed(2)} s`
       : `${d.touch[0].toFixed(2)}–${d.touch[1].toFixed(2)} s`;
-    cloudLabel.textContent = `Where the samples touch · human ${d.shading === 'touch' ? 'contact' : 'pressure'} at first touch (${when})`;
+    cloudLabel.textContent = `Where the samples touch · at first human touch (${when})`;
     buildStrip();
     buildTimeline();
     step = 0; autoStep = true;

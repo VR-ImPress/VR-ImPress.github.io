@@ -18,7 +18,8 @@
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/impress.css?v=berkeley-smaller">
-  <link rel="stylesheet" href="static/css/research-vertical.css?v=wide3">
+  <link rel="stylesheet" href="static/css/components.css?v=5">
+  <link rel="stylesheet" href="static/css/research-vertical.css?v=stacked4">
   <link rel="stylesheet" href="static/css/demo-viewer.css?v=task-preview">
   <link rel="stylesheet" href="static/css/proposals.css?v=wide3">
   <link rel="stylesheet" href="static/css/retargeting-videos.css?v=feature">
@@ -27,7 +28,7 @@
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
-  <script defer src="static/js/demo-viewer.js?v=robotiq"></script>
+  <script defer src="static/js/demo-viewer.js?v=label"></script>
   <script defer src="static/js/dataset-tasks.js?v=drag-scroll"></script>
   <script defer src="static/js/retargeting-videos.js?v=trimmed"></script>
 </head>
@@ -98,6 +99,42 @@
     <p>Third, the ImPress <strong>policy learning</strong> pipeline trains diffusion policies on the retargeted trajectories and fine-tunes them with reinforcement learning, using a reward that preserves the robot's contacts from its own successful executions. On test object initial states, contact-guided reinforcement learning <strong>improves average success from 32.9% with behavior cloning to 55.7%</strong>, versus 52.1% for motion-guided RL, with higher average success on all tasks.</p>
   </div>
   </details>
+</div></section>
+<section class="section components-section" id="components" aria-labelledby="components-title"><div class="container components-container">
+  <h2 class="title is-3" id="components-title">From VR Demonstrations to Robot Policies</h2>
+  <ol class="component-cards">
+    <li><a class="component-card" href="#stage-1">
+      <div class="component-media"><video muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/recorded-contact.jpg" src="static/videos/stages/recorded-contact.mp4" aria-hidden="true"></video></div>
+      <div class="component-body">
+        <p class="component-step"><span>01</span>Dataset</p>
+        <p class="component-text">Operators demonstrate tasks in VR inside a physics simulator, which records dense contact pressure.</p>
+        <p class="component-stat"><strong>7,100</strong> demonstrations of <strong>71</strong> tasks</p>
+        <span class="component-more">See the dataset <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+    <li><a class="component-card" href="#stage-2">
+      <div class="component-media is-inset" data-sync-group>
+        <video muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/retargeting/Cube_Handover_demo84/Cube_Handover_demo84_sharpa_gray.jpg" src="static/videos/retargeting/Cube_Handover_demo84/Cube_Handover_demo84_sharpa_gray.mp4?v=trimmed" aria-hidden="true"></video>
+        <span class="component-tag">Sharpa</span>
+        <div class="component-inset"><video muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/retargeting/Cube_Handover_demo84/Cube_Handover_demo84_human_gray.jpg" src="static/videos/retargeting/Cube_Handover_demo84/Cube_Handover_demo84_human_gray.mp4?v=trimmed" aria-hidden="true"></video><span class="component-tag">Human</span></div>
+      </div>
+      <div class="component-body">
+        <p class="component-step"><span>02</span>Retargeting</p>
+        <p class="component-text">The recorded pressure guides where each robot makes contact during MPPI control, for grippers and dexterous hands alike.</p>
+        <p class="component-stat"><strong>72.4%</strong> success vs. 32.0% for the strongest baseline</p>
+        <span class="component-more">See retargeting <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+    <li><a class="component-card" href="#stage-3">
+      <div class="component-media"><video muted loop playsinline preload="none" width="1280" height="720" poster="static/videos/stages/policy-fine-tuned.jpg" src="static/videos/stages/policy-fine-tuned.mp4?v=trimmed" aria-hidden="true"></video></div>
+      <div class="component-body">
+        <p class="component-step"><span>03</span>Policy training</p>
+        <p class="component-text">Diffusion policies learn from the retargeted demonstrations, then RL with a contact reward fine-tunes them.</p>
+        <p class="component-stat"><strong>32.9% → 55.7%</strong> average success after fine-tuning</p>
+        <span class="component-more">See policy training <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+  </ol>
 </div></section>
 </div>
 <section class="research-v" id="research" aria-label="ImPress research pipeline">
@@ -200,7 +237,7 @@
             <h3>ImPress Retargeting</h3>
             <p class="dataset-pitch">The recorded pressure guides where each robot makes contact during physics-based MPPI control, without correspondence between human and robot hand parts.</p>
             <dl class="dataset-stats">
-              <div><dt>Success rate</dt><dd>72.4%<small>vs 32.0% for the strongest baseline</small></dd></div>
+              <div class="is-key"><dt>Success rate</dt><dd>72.4%<small>vs 32.0% for the strongest baseline</small></dd></div>
               <div><dt>Robotiq</dt><dd>88.0%<small>parallel gripper</small></dd></div>
               <div><dt>Allegro</dt><dd>55.3%<small>four-finger hand</small></dd></div>
               <div><dt>Sharpa</dt><dd>74.0%<small>five-finger hand</small></dd></div>
@@ -369,9 +406,9 @@
             <h3>ImPress Policy Learning</h3>
             <p class="dataset-pitch">Diffusion policies trained on the retargeted trajectories are fine-tuned with reinforcement learning, using a reward that preserves the robot's contacts from its own successful executions.</p>
             <dl class="dataset-stats">
-              <div><dt>Contact-guided RL</dt><dd>55.7%<small>average success</small></dd></div>
               <div><dt>Behavior cloning</dt><dd>32.9%<small>the policy before fine-tuning</small></dd></div>
               <div><dt>Motion-guided RL</dt><dd>52.1%<small>with motion-tracking reward only</small></dd></div>
+              <div class="is-key"><dt>Contact-guided RL</dt><dd>55.7%<small>average success</small></dd></div>
             </dl>
             <h4 class="dataset-browser-title">Policy rollouts <span class="speed-badge">2× speed</span></h4>
             <div class="labelled-grid"><div class="lg-cols" aria-hidden="true"><span>Mixer Opening</span><span>Handle Turning</span><span>Dish Racking</span><span>Mug Flipping</span></div><div class="lg-rows" aria-hidden="true"><span>Robotiq</span><span>Allegro</span><span>Sharpa</span></div><div class="stage-frame"><video class="stage-video" muted loop playsinline preload="none" width="1920" height="810" poster="static/videos/stages/policy-rollouts.jpg" src="static/videos/stages/policy-rollouts.mp4?v=trimmed" aria-label="Policy rollouts: rows Robotiq, Allegro, Sharpa; columns Mixer Opening, Handle Turning, Dish Racking, Mug Flipping"></video></div></div>
