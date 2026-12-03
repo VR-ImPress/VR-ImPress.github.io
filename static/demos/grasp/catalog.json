@@ -55,10 +55,11 @@
     "sharpa": "espressomachine_lever_fixed_ep2_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "espressomachine_lever_fixed_ep2_gripper_sampling.json?v=3",
-    "allegro": "espressomachine_lever_fixed_ep2_allegro_sampling.json?v=3",
-    "sharpa": "espressomachine_lever_fixed_ep2_sharpa_sampling.json?v=3"
-   }
+    "gripper": "espressomachine_lever_fixed_ep6_gripper_sampling.json?v=1",
+    "allegro": "espressomachine_lever_fixed_ep6_allegro_sampling.json?v=1",
+    "sharpa": "espressomachine_lever_fixed_ep6_sharpa_sampling.json?v=1"
+   },
+   "samplingModel": "espressomachine_lever_fixed_ep6.glb?v=1"
   },
   {
    "id": "valve_wheel_turn_fixed_ep45",
@@ -114,10 +115,11 @@
     "sharpa": "flip_mug_upright_ep93_sharpa.json?v=3"
    },
    "sampling": {
-    "gripper": "flip_mug_upright_ep93_gripper_sampling.json?v=3",
-    "allegro": "flip_mug_upright_ep93_allegro_sampling.json?v=3",
-    "sharpa": "flip_mug_upright_ep93_sharpa_sampling.json?v=3"
-   }
+    "gripper": "flip_mug_upright_ep6_gripper_sampling.json?v=1",
+    "allegro": "flip_mug_upright_ep6_allegro_sampling.json?v=1",
+    "sharpa": "flip_mug_upright_ep6_sharpa_sampling.json?v=1"
+   },
+   "samplingModel": "flip_mug_upright_ep6.glb?v=1"
   },
   {
    "id": "automate_assembly_0p3mm_fixed_ep95",
