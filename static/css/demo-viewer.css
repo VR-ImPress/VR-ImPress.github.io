@@ -376,22 +376,18 @@
   font-variant-numeric: tabular-nums;
 }
 .dataset-stats dd small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-secondary); }
-.research-v .research-card > a.dataset-download {
-  display: inline-block;
+.research-v .research-card > p.dataset-soon {
   align-self: flex-start;
-  width: auto;
-  border: 0;
-  overflow: visible;
+  width: fit-content; min-width: 0;
   margin: 0 0 1.25rem;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  background: #72A3FE;
-  color: #16233a;
+  background: #e9eef5;
+  color: #56657a;
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.3;
 }
-.research-v .research-card > a.dataset-download:hover { background: #5b93fb; color: #16233a; }
 .research-v .dataset-feature .dataset-browser { border: 1px solid #e3eaf3; border-radius: 12px; overflow: hidden; }
 
 .research-v .v-subhead {
